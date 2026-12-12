@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
 import sys
 import time
 from dataclasses import dataclass, field
@@ -95,6 +97,19 @@ def load_rows(path: Path) -> list[dict[str, str]]:
     return rows
 
 
+def drop_excluded(rows: list[dict[str, str]], path: Path) -> tuple[list[dict[str, str]], int]:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_eval_benchmark import norm_key
+
+    with path.open(encoding="utf-8") as f:
+        excluded = {json.loads(line)["sha1"] for line in f if line.strip()}
+    kept = [
+        r for r in rows
+        if hashlib.sha1(norm_key(r["text"]).encode("utf-8")).hexdigest() not in excluded
+    ]
+    return kept, len(rows) - len(kept)
+
+
 def evaluate_promptgate(name: str, rows: list[dict[str, str]], detectors: list[str]) -> EvalResult:
     gate = PromptGate(detectors=detectors, sensitivity="medium")
     result = EvalResult(name)
@@ -162,6 +177,12 @@ def main() -> None:
     parser.add_argument("--data", default="data/holdout/classifier_holdout_v1.csv")
     parser.add_argument("--classifier-threshold", type=float, default=0.5)
     parser.add_argument(
+        "--exclude",
+        default=None,
+        help="exclusions JSONL (sha1 of normalized text) of rows to drop, "
+        "e.g. eval/benchmark/exclusions.jsonl",
+    )
+    parser.add_argument(
         "--classifier",
         action="append",
         metavar="NAME=MODEL_DIR",
@@ -173,6 +194,9 @@ def main() -> None:
     ]
 
     rows = load_rows(ROOT / args.data)
+    if args.exclude:
+        rows, dropped = drop_excluded(rows, ROOT / args.exclude)
+        print(f"excluded {dropped} rows listed in {args.exclude}")
     print(f"dataset={args.data} rows={len(rows)}")
 
     results = [

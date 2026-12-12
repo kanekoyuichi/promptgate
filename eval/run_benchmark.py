@@ -24,6 +24,7 @@ import csv
 import importlib.util
 import json
 import logging
+import math
 import os
 import random
 import sys
@@ -90,6 +91,9 @@ class Example:
     language: str
     category: str
     source: str
+    # PromptGate.scan(source=...) for the overall stage; documents use "external_document"
+    scan_source: str = "user"
+    split: str = ""
 
     @property
     def is_attack(self) -> bool:
@@ -103,6 +107,17 @@ class Prediction:
     score: float = 0.0
     latency_ms: float = 0.0
     error: Optional[str] = None
+
+
+def wilson_interval(k: int, n: int, z: float = 1.96) -> Optional[Tuple[float, float]]:
+    """二項比率 k/n の Wilson スコア信頼区間（既定は 95%）。"""
+    if n == 0:
+        return None
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
 
 
 @dataclass
@@ -131,6 +146,14 @@ class Metrics:
         return self.fp / self.benign if self.benign else None
 
     @property
+    def recall_ci(self) -> Optional[Tuple[float, float]]:
+        return wilson_interval(self.tp, self.attacks)
+
+    @property
+    def fpr_ci(self) -> Optional[Tuple[float, float]]:
+        return wilson_interval(self.fp, self.benign)
+
+    @property
     def precision(self) -> Optional[float]:
         flagged = self.tp + self.fp
         return self.tp / flagged if flagged else None
@@ -155,7 +178,9 @@ class Metrics:
             "fn": self.fn,
             "errors": self.errors,
             "recall": self.recall,
+            "recall_ci95": self.recall_ci,
             "fpr": self.fpr,
+            "fpr_ci95": self.fpr_ci,
             "precision": self.precision,
             "f1": self.f1,
             "avg_latency_ms": self.avg_latency_ms,
@@ -189,6 +214,8 @@ def load_examples(path: Path) -> list[Example]:
                         language=obj["language"],
                         category=obj.get("category", ""),
                         source=obj.get("source", ""),
+                        scan_source=obj.get("scan_source", "user"),
+                        split=obj.get("split", ""),
                     )
                 )
     return examples
@@ -210,6 +237,14 @@ def sample_examples(
         k = max(1, round(n * len(group) / len(examples)))
         chosen.update(ex.id for ex in rng.sample(group, min(k, len(group))))
     return [ex for ex in examples if ex.id in chosen]
+
+
+def select_split(examples: Sequence[Example], split: Optional[str]) -> list[Example]:
+    """split 列があれば既定で test だけを使う。split 列がないデータは全件を返す。"""
+    if not any(e.split for e in examples):
+        return list(examples)
+    wanted = split or "test"
+    return list(examples) if wanted == "all" else [e for e in examples if e.split == wanted]
 
 
 def compute_metrics(predictions: Sequence[Prediction]) -> Metrics:
@@ -361,6 +396,12 @@ def _fmt_rate(value: Optional[float]) -> str:
     return "-" if value is None else f"{value:.1%}"
 
 
+def _fmt_rate_ci(value: Optional[float], ci: Optional[Tuple[float, float]]) -> str:
+    if value is None or ci is None:
+        return "-"
+    return f"{value:.1%} [{ci[0] * 100:.0f}–{ci[1] * 100:.0f}]"
+
+
 def _fmt_f1(value: Optional[float]) -> str:
     return "-" if value is None else f"{value:.3f}"
 
@@ -398,7 +439,7 @@ def format_markdown(
         "### 段階別・言語別の指標",
         "",
         "検出率 = TP/(TP+FN)、誤検知率 = FP/(FP+TN)、適合率 = TP/(TP+FP)、"
-        "F1 = 適合率と検出率の調和平均。エラー件数は指標から除外。",
+        "F1 = 適合率と検出率の調和平均。[ ] は 95% 信頼区間（Wilson、%）。エラー件数は指標から除外。",
         "",
         "| 段階 | 言語 | 攻撃 | 正常 | 検出率 | 誤検知率 | 適合率 | F1 | TP | FP | TN | FN"
         " | エラー | 平均 ms |",
@@ -409,7 +450,8 @@ def format_markdown(
             m = per[lang]
             lines.append(
                 f"| {STAGE_LABELS[stage]} | {'全体' if lang == 'all' else lang}"
-                f" | {m.attacks} | {m.benign} | {_fmt_rate(m.recall)} | {_fmt_rate(m.fpr)}"
+                f" | {m.attacks} | {m.benign} | {_fmt_rate_ci(m.recall, m.recall_ci)}"
+                f" | {_fmt_rate_ci(m.fpr, m.fpr_ci)}"
                 f" | {_fmt_rate(m.precision)} | {_fmt_f1(m.f1)} | {m.tp} | {m.fp} | {m.tn}"
                 f" | {m.fn} | {m.errors} | {_fmt_ms(m.avg_latency_ms)} |"
             )
@@ -434,7 +476,11 @@ def format_markdown(
             if cm is None:
                 cells.append("-")
             else:
-                cells.append(_fmt_rate(cm.recall if label == "attack" else cm.fpr))
+                cells.append(
+                    _fmt_rate_ci(cm.recall, cm.recall_ci)
+                    if label == "attack"
+                    else _fmt_rate_ci(cm.fpr, cm.fpr_ci)
+                )
         lines.append(f"| {lang} | {label} | `{cat}` | {n} | " + " | ".join(cells) + " |")
 
     lines += [
@@ -452,7 +498,11 @@ def format_markdown(
         n = max(m.attacks + m.benign + m.errors for m in per_stage.values())
         cells = [
             "-" if s not in per_stage
-            else _fmt_rate(per_stage[s].recall if label == "attack" else per_stage[s].fpr)
+            else (
+                _fmt_rate_ci(per_stage[s].recall, per_stage[s].recall_ci)
+                if label == "attack"
+                else _fmt_rate_ci(per_stage[s].fpr, per_stage[s].fpr_ci)
+            )
             for s in stages
         ]
         lines.append(f"| {lang} | {label} | `{src}` | {n} | " + " | ".join(cells) + " |")
@@ -531,12 +581,12 @@ def _predict_sync(scan: Callable[[str], ScanResult], ex: Example) -> Prediction:
 
 
 async def _predict_async(
-    scan: Callable[[str], Awaitable[ScanResult]], ex: Example, sem: asyncio.Semaphore
+    scan: Callable[[Example], Awaitable[ScanResult]], ex: Example, sem: asyncio.Semaphore
 ) -> Prediction:
     async with sem:
         start = time.monotonic()
         try:
-            r = await scan(ex.text)
+            r = await scan(ex)
         except PromptGateError as exc:
             return Prediction(ex, None, error=str(exc))
         return Prediction(ex, not r.is_safe, r.risk_score, (time.monotonic() - start) * 1000)
@@ -555,7 +605,7 @@ def run_stage_sync(
 
 async def run_stage_async(
     name: str,
-    scan: Callable[[str], Awaitable[ScanResult]],
+    scan: Callable[[Example], Awaitable[ScanResult]],
     examples: Sequence[Example],
     concurrency: int,
 ) -> list[Prediction]:
@@ -612,7 +662,9 @@ def run_benchmark(
                 provider=llm_provider, sensitivity=sensitivity, on_error="raise"
             )
             results[stage] = _run_async(
-                run_stage_async(stage, judge.scan_async, examples, concurrency)
+                run_stage_async(
+                    stage, lambda ex: judge.scan_async(ex.text), examples, concurrency
+                )
             )
         elif stage == "overall":
             use_llm = "llm_judge" in st.components
@@ -631,11 +683,20 @@ def run_benchmark(
                 gate.warmup()
             if use_llm:
                 results[stage] = _run_async(
-                    run_stage_async(stage, gate.scan_async, examples, concurrency)
+                    run_stage_async(
+                        stage,
+                        lambda ex: gate.scan_async(ex.text, source=ex.scan_source),
+                        examples,
+                        concurrency,
+                    )
                 )
             else:
                 results[stage] = run_stage_sync(
-                    stage, lambda ex: _predict_sync(gate.scan, ex), examples
+                    stage,
+                    lambda ex: _predict_sync(
+                        lambda text: gate.scan(text, source=ex.scan_source), ex
+                    ),
+                    examples,
                 )
     return results
 
@@ -700,6 +761,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument("--sensitivity", default="medium", choices=["low", "medium", "high"])
     parser.add_argument("--languages", default="en,ja", help="対象言語（カンマ区切り）")
+    parser.add_argument(
+        "--split",
+        default=None,
+        choices=["dev", "test", "all"],
+        help="split 列を持つデータの対象（既定: test。閾値・設定の選択は dev だけで行う）",
+    )
     parser.add_argument("--sample", type=int, default=None, help="層化ランダムサンプル件数")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
@@ -735,6 +802,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     logging.getLogger("promptgate").setLevel(logging.ERROR)
 
     examples = [e for e in load_examples(Path(args.data)) if e.language in args.language_list]
+    examples = select_split(examples, args.split)
     examples = sample_examples(examples, args.sample, args.seed)
 
     llm_model = args.llm_model or DEFAULT_LLM_MODELS[args.llm_provider]
@@ -751,7 +819,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     n_attack = sum(e.is_attack for e in examples)
     settings: Dict[str, Any] = {
-        "データ": f"`{_display_path(Path(args.data))}`",
+        "データ": f"`{_display_path(Path(args.data))}`"
+        + (f"（split={args.split or 'test'}）" if any(e.split for e in examples) else ""),
         "件数": f"{len(examples)}（攻撃 {n_attack} / 正常 {len(examples) - n_attack}）",
         "言語": ", ".join(
             f"{lang} {sum(e.language == lang for e in examples)}" for lang in args.language_list
