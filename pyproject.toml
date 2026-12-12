@@ -45,10 +45,24 @@ strict = true
 module = [
     "anthropic",
     "openai",
-    "sentence_transformers",
-    "torch",
 ]
 ignore_missing_imports = true
+
+# Optional ML dependencies: do not analyze their sources, which use syntax newer than
+# python_version (e.g. match statements) and would stop the type check.
+[[tool.mypy.overrides]]
+module = [
+    "huggingface_hub",
+    "huggingface_hub.*",
+    "sentence_transformers",
+    "sentence_transformers.*",
+    "torch",
+    "torch.*",
+    "transformers",
+    "transformers.*",
+]
+ignore_missing_imports = true
+follow_imports = "skip"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

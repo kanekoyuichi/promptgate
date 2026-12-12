@@ -67,7 +67,7 @@ class ClassifierDetector(BaseDetector):
         if self._pipeline is not None:
             return
         try:
-            from transformers import pipeline  # type: ignore
+            from transformers import pipeline
         except ImportError as e:
             raise DetectorError(
                 "ClassifierDetector requires transformers and torch. "
