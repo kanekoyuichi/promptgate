@@ -5,6 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/promptgate.svg)](https://pypi.org/project/promptgate/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/promptgate?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/promptgate)
 
 [日本語](https://github.com/kanekoyuichi/promptgate/blob/main/README.ja.md)
 
