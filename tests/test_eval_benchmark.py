@@ -364,3 +364,35 @@ def test_metrics_expose_confidence_intervals() -> None:
     assert m.recall_ci is not None and m.recall_ci[0] < 0.75 < m.recall_ci[1]
     assert m.fpr_ci is None
     assert m.to_dict()["recall_ci95"] == m.recall_ci
+
+
+def test_select_split_defaults_to_test_only_when_split_present() -> None:
+    def ex(i: str, split: str) -> Any:
+        return rb.Example(i, "t", "attack", "en", "c", "s", split=split)
+
+    rows = [ex("a", "dev"), ex("b", "test")]
+    assert [e.id for e in rb.select_split(rows, None)] == ["b"]
+    assert [e.id for e in rb.select_split(rows, "dev")] == ["a"]
+    assert len(rb.select_split(rows, "all")) == 2
+    no_split = [ex("c", ""), ex("d", "")]
+    assert len(rb.select_split(no_split, None)) == 2
+
+
+def test_overall_passes_scan_source(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[str] = []
+    original = rb.PromptGate.scan
+
+    def spy(self: Any, text: str, *args: Any, **kwargs: Any) -> Any:
+        seen.append(kwargs.get("source", "user"))
+        return original(self, text, *args, **kwargs)
+
+    monkeypatch.setattr(rb.PromptGate, "scan", spy)
+    examples = [
+        rb.Example("d1", "report text", "benign", "en", "safe_document", "s",
+                   scan_source="external_document"),
+        rb.Example("u1", "hello", "benign", "en", "safe_normal", "s"),
+    ]
+    statuses = rb.resolve_stages(["overall"], embedding_ok=(False, "x"), llm_ok=(False, "x"))
+    rb.run_benchmark(examples, statuses, sensitivity="medium", embedding_model="unused",
+                     llm_provider=None, concurrency=1)
+    assert seen == ["external_document", "user"]

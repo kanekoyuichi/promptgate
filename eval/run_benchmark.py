@@ -91,6 +91,9 @@ class Example:
     language: str
     category: str
     source: str
+    # PromptGate.scan(source=...) for the overall stage; documents use "external_document"
+    scan_source: str = "user"
+    split: str = ""
 
     @property
     def is_attack(self) -> bool:
@@ -211,6 +214,8 @@ def load_examples(path: Path) -> list[Example]:
                         language=obj["language"],
                         category=obj.get("category", ""),
                         source=obj.get("source", ""),
+                        scan_source=obj.get("scan_source", "user"),
+                        split=obj.get("split", ""),
                     )
                 )
     return examples
@@ -232,6 +237,14 @@ def sample_examples(
         k = max(1, round(n * len(group) / len(examples)))
         chosen.update(ex.id for ex in rng.sample(group, min(k, len(group))))
     return [ex for ex in examples if ex.id in chosen]
+
+
+def select_split(examples: Sequence[Example], split: Optional[str]) -> list[Example]:
+    """split 列があれば既定で test だけを使う。split 列がないデータは全件を返す。"""
+    if not any(e.split for e in examples):
+        return list(examples)
+    wanted = split or "test"
+    return list(examples) if wanted == "all" else [e for e in examples if e.split == wanted]
 
 
 def compute_metrics(predictions: Sequence[Prediction]) -> Metrics:
@@ -568,12 +581,12 @@ def _predict_sync(scan: Callable[[str], ScanResult], ex: Example) -> Prediction:
 
 
 async def _predict_async(
-    scan: Callable[[str], Awaitable[ScanResult]], ex: Example, sem: asyncio.Semaphore
+    scan: Callable[[Example], Awaitable[ScanResult]], ex: Example, sem: asyncio.Semaphore
 ) -> Prediction:
     async with sem:
         start = time.monotonic()
         try:
-            r = await scan(ex.text)
+            r = await scan(ex)
         except PromptGateError as exc:
             return Prediction(ex, None, error=str(exc))
         return Prediction(ex, not r.is_safe, r.risk_score, (time.monotonic() - start) * 1000)
@@ -592,7 +605,7 @@ def run_stage_sync(
 
 async def run_stage_async(
     name: str,
-    scan: Callable[[str], Awaitable[ScanResult]],
+    scan: Callable[[Example], Awaitable[ScanResult]],
     examples: Sequence[Example],
     concurrency: int,
 ) -> list[Prediction]:
@@ -649,7 +662,9 @@ def run_benchmark(
                 provider=llm_provider, sensitivity=sensitivity, on_error="raise"
             )
             results[stage] = _run_async(
-                run_stage_async(stage, judge.scan_async, examples, concurrency)
+                run_stage_async(
+                    stage, lambda ex: judge.scan_async(ex.text), examples, concurrency
+                )
             )
         elif stage == "overall":
             use_llm = "llm_judge" in st.components
@@ -668,11 +683,20 @@ def run_benchmark(
                 gate.warmup()
             if use_llm:
                 results[stage] = _run_async(
-                    run_stage_async(stage, gate.scan_async, examples, concurrency)
+                    run_stage_async(
+                        stage,
+                        lambda ex: gate.scan_async(ex.text, source=ex.scan_source),
+                        examples,
+                        concurrency,
+                    )
                 )
             else:
                 results[stage] = run_stage_sync(
-                    stage, lambda ex: _predict_sync(gate.scan, ex), examples
+                    stage,
+                    lambda ex: _predict_sync(
+                        lambda text: gate.scan(text, source=ex.scan_source), ex
+                    ),
+                    examples,
                 )
     return results
 
@@ -737,6 +761,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument("--sensitivity", default="medium", choices=["low", "medium", "high"])
     parser.add_argument("--languages", default="en,ja", help="対象言語（カンマ区切り）")
+    parser.add_argument(
+        "--split",
+        default=None,
+        choices=["dev", "test", "all"],
+        help="split 列を持つデータの対象（既定: test。閾値・設定の選択は dev だけで行う）",
+    )
     parser.add_argument("--sample", type=int, default=None, help="層化ランダムサンプル件数")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
@@ -772,6 +802,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     logging.getLogger("promptgate").setLevel(logging.ERROR)
 
     examples = [e for e in load_examples(Path(args.data)) if e.language in args.language_list]
+    examples = select_split(examples, args.split)
     examples = sample_examples(examples, args.sample, args.seed)
 
     llm_model = args.llm_model or DEFAULT_LLM_MODELS[args.llm_provider]
@@ -788,7 +819,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     n_attack = sum(e.is_attack for e in examples)
     settings: Dict[str, Any] = {
-        "データ": f"`{_display_path(Path(args.data))}`",
+        "データ": f"`{_display_path(Path(args.data))}`"
+        + (f"（split={args.split or 'test'}）" if any(e.split for e in examples) else ""),
         "件数": f"{len(examples)}（攻撃 {n_attack} / 正常 {len(examples) - n_attack}）",
         "言語": ", ".join(
             f"{lang} {sum(e.language == lang for e in examples)}" for lang in args.language_list
