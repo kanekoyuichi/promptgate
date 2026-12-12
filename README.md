@@ -583,8 +583,8 @@ result.latency_ms     # float — end-to-end scan latency in milliseconds
 The score is computed in three tiers:
 
 1. **Immediate block** — if a critical threat (`direct_injection`, `jailbreak`) exceeds `immediate_block_score` (default `0.85`), the detector's raw score is returned immediately.
-2. **Severity-adjusted max** — each detector's score is multiplied by the highest threat-severity coefficient among its detected threats (`direct_injection`=1.0, `jailbreak`=0.95, `data_exfiltration`=0.85, `indirect_injection`=0.80, `prompt_leaking`=0.75). The maximum across all detectors becomes the base score.
-3. **Corroboration boost** — when two or more detectors independently detect the same threat type, `+0.08` per additional detector is added, capped at `+0.15`.
+2. **Severity-adjusted max** — each detector's score is multiplied by the highest threat-severity coefficient among its detected threats (`direct_injection`=1.0, `jailbreak`=0.95, `data_exfiltration`=0.85, `indirect_injection`=0.80, `prompt_leaking`=0.75). The maximum across all detectors becomes the base score. A detector that judged the input safe by its own threshold (for example an embedding similarity below `0.75`, or a classifier probability below `classifier_threshold`) contributes at most a value just below the sensitivity threshold, so it never blocks on its own.
+3. **Corroboration boost** — when two or more detectors independently flag the same threat type, `+0.08` per additional detector is added, capped at `+0.15`.
 
 #### `detector_used` values
 

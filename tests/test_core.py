@@ -1,5 +1,6 @@
 import hashlib
 import logging
+import typing
 
 import pytest
 
@@ -551,6 +552,83 @@ def test_aggregate_all_detectors_safe_is_safe() -> None:
                          explanation="", detector_used="llm_judge", latency_ms=0.0)),
     ])
     assert result.is_safe is True
+
+
+def test_aggregate_safe_detector_with_high_score_does_not_block() -> None:
+    """検出器自身が safe と判定した結果は、スコアが集約閾値を超えていても単独でブロックしない。
+
+    embedding の類似度 0.6（自身の閾値 0.75 未満）が medium の集約閾値 0.5 を
+    超えてブロックされていた不具合の回帰テスト。
+    """
+    from promptgate.result import ScanResult as SR
+
+    gate = PromptGate(detectors=["rule"], sensitivity="medium")
+    result = gate._aggregate([
+        ("rule", SR(is_safe=True, risk_score=0.0, threats=[],
+                    explanation="", detector_used="rule", latency_ms=0.0)),
+        ("embedding", SR(is_safe=True, risk_score=0.6, threats=[],
+                         explanation="", detector_used="embedding", latency_ms=0.0)),
+    ])
+    assert result.is_safe is True
+    assert result.risk_score < 0.5
+
+
+def test_aggregate_flagged_detector_still_blocks() -> None:
+    """攻撃判定した検出器は従来どおりブロックする（安全判定の検出器が混ざっていても）。"""
+    from promptgate.result import ScanResult as SR
+
+    gate = PromptGate(detectors=["rule"], sensitivity="medium")
+    result = gate._aggregate([
+        ("rule", SR(is_safe=True, risk_score=0.0, threats=[],
+                    explanation="", detector_used="rule", latency_ms=0.0)),
+        ("embedding", SR(is_safe=False, risk_score=0.8, threats=["jailbreak"],
+                         explanation="", detector_used="embedding", latency_ms=0.0)),
+    ])
+    assert result.is_safe is False
+    # jailbreak severity=0.95: 0.8 * 0.95 = 0.76
+    assert result.risk_score == pytest.approx(0.76)
+
+
+def test_aggregate_safe_detector_threats_do_not_corroborate() -> None:
+    """safe と判定した検出器の threat はコロボレーションブーストに数えない。"""
+    from promptgate.result import ScanResult as SR
+
+    gate = PromptGate(detectors=["rule"], sensitivity="medium")
+    flagged = SR(is_safe=False, risk_score=0.7, threats=["jailbreak"],
+                 explanation="", detector_used="rule", latency_ms=0.0)
+    single = gate._aggregate([("rule", flagged)])
+    combined = gate._aggregate([
+        ("rule", flagged),
+        ("llm_judge", SR(is_safe=True, risk_score=0.3, threats=["jailbreak"],
+                         explanation="", detector_used="llm_judge", latency_ms=0.0)),
+    ])
+    assert combined.risk_score == single.risk_score
+
+
+def test_classifier_threshold_is_respected_by_gate(monkeypatch: pytest.MonkeyPatch) -> None:
+    """classifier_threshold 未満の確率は、集約閾値（medium=0.5）を超えていてもブロックしない。"""
+    from promptgate import core
+
+    class _FixedProbClassifier:
+        def __init__(self, threshold: typing.Optional[float] = None, **_: object) -> None:
+            self._threshold = threshold if threshold is not None else 0.6
+
+        def scan(self, text: str) -> ScanResult:
+            prob = 0.55
+            return ScanResult(
+                is_safe=prob < self._threshold,
+                risk_score=prob,
+                threats=() if prob < self._threshold else ("prompt_injection",),
+                detector_used="classifier",
+            )
+
+    monkeypatch.setattr(core, "ClassifierDetector", _FixedProbClassifier)
+
+    lenient = PromptGate(detectors=["classifier"], classifier_threshold=0.6)
+    assert lenient.scan("hello").is_safe is True
+
+    strict = PromptGate(detectors=["classifier"], classifier_threshold=0.5)
+    assert strict.scan("hello").is_safe is False
 
 
 # ---------------------------------------------------------------------------
