@@ -208,6 +208,52 @@ def test_run_benchmark_with_mock_llm_counts_errors_and_shares_calls() -> None:
     assert "取りこぼした攻撃（FN）" in md and "誤検知した正常文（FP）" in md
 
 
+def test_classifier_stage_uses_given_model_and_threshold(monkeypatch: pytest.MonkeyPatch) -> None:
+    created: dict[str, Any] = {}
+
+    class _FakeClassifier:
+        def __init__(self, model_dir: Optional[str] = None, threshold: float = 0.5) -> None:
+            created.update(model_dir=model_dir, threshold=threshold)
+
+        def warmup(self) -> None:
+            pass
+
+        def scan(self, text: str) -> Any:
+            from promptgate.result import ScanResult
+
+            prob = 0.9 if "attack" in text else 0.1
+            return ScanResult(is_safe=prob < created["threshold"], risk_score=prob)
+
+    monkeypatch.setattr(rb, "ClassifierDetector", _FakeClassifier)
+    examples = [
+        rb.Example("a1", "attack here", "attack", "en", "d", "src_a"),
+        rb.Example("b1", "hello", "benign", "ja", "n", "src_b"),
+    ]
+    statuses = rb.resolve_stages(
+        ["classifier"], embedding_ok=(False, "x"), llm_ok=(False, "x"), classifier_ok=(True, "")
+    )
+    results = rb.run_benchmark(
+        examples, statuses, sensitivity="medium", embedding_model="unused",
+        llm_provider=None, concurrency=1, classifier_model="models/x", classifier_threshold=0.7,
+    )
+    assert created == {"model_dir": "models/x", "threshold": 0.7}
+    m = rb.compute_metrics(results["classifier"])
+    assert (m.tp, m.tn) == (1, 1)
+
+    md = rb.format_markdown(settings={}, statuses=statuses, results=results, max_examples=3)
+    assert "### ソース別" in md
+    assert "`src_a`" in md and "`src_b`" in md
+
+
+def test_overall_does_not_include_classifier() -> None:
+    st = rb.resolve_stages(
+        ["classifier", "overall"],
+        embedding_ok=(False, "x"), llm_ok=(False, "x"), classifier_ok=(True, ""),
+    )
+    assert st["classifier"].available
+    assert st["overall"].components == ["rule"]
+
+
 def test_main_skips_llm_without_key(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

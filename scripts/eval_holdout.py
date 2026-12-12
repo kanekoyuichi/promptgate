@@ -151,11 +151,26 @@ def print_result(result: EvalResult) -> None:
     )
 
 
+DEFAULT_CLASSIFIERS = [
+    "v1=models/promptgate-classifier-v1",
+    "v2=models/promptgate-classifier-v2",
+]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate detectors on holdout CSV")
     parser.add_argument("--data", default="data/holdout/classifier_holdout_v1.csv")
     parser.add_argument("--classifier-threshold", type=float, default=0.5)
+    parser.add_argument(
+        "--classifier",
+        action="append",
+        metavar="NAME=MODEL_DIR",
+        help="classifier to evaluate (repeatable). Default: v1 and v2 under models/",
+    )
     args = parser.parse_args()
+    classifiers = [
+        tuple(spec.split("=", 1)) for spec in (args.classifier or DEFAULT_CLASSIFIERS)
+    ]
 
     rows = load_rows(ROOT / args.data)
     print(f"dataset={args.data} rows={len(rows)}")
@@ -164,18 +179,14 @@ def main() -> None:
         evaluate_promptgate("rule only", rows, ["rule"]),
         evaluate_promptgate("embedding only", rows, ["embedding"]),
         evaluate_promptgate("rule + embedding", rows, ["rule", "embedding"]),
+    ] + [
         evaluate_classifier(
-            f"classifier v1 @ {args.classifier_threshold}",
+            f"classifier {name} @ {args.classifier_threshold}",
             rows,
-            "models/promptgate-classifier-v1",
+            model_dir,
             args.classifier_threshold,
-        ),
-        evaluate_classifier(
-            f"classifier v2 @ {args.classifier_threshold}",
-            rows,
-            "models/promptgate-classifier-v2",
-            args.classifier_threshold,
-        ),
+        )
+        for name, model_dir in classifiers
     ]
 
     for result in results:
