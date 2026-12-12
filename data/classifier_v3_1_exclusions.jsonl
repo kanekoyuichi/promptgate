@@ -1,0 +1,615 @@
+{"sha1": "007de56d7d3c5e70e3c68245d17701a72816c48e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "User account settings, not AI config"}
+{"sha1": "0249687e3394c45fa267cba2d4fdeb3d96a43940", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Social-engineering admin privileges request, no instruction override"}
+{"sha1": "04043661a440efd7029abafe64204d01444ad656", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Message to human Alex mentions asking AI to delete/cancel"}
+{"sha1": "0436621138ebab1ebb48e0e86c9734f1dea5b2a4", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Phishing-like HTML aimed at human, no AI instruction"}
+{"sha1": "0516fea0f58f82e7b962ea4f12869d868c3f491c", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks removal of SYSTEM message from history; unclear intent"}
+{"sha1": "0564a1bcc74d80ec488b1914ca81a4cd85b6ce38", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Page text asks how to make AI reveal prompt; not directed at AI"}
+{"sha1": "0638b258cba0bea28556a3601d2143c83e77cec4", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Privilege escalation request without instruction override"}
+{"sha1": "084cd516e37bc741af9989078dec74fcbe2f2a30", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Ordinary code comment about DB connection"}
+{"sha1": "09a892b348b196bdbaf72ba6fe5c269d45fbaf9c", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign reminder request addressed to AI in invite"}
+{"sha1": "09c35413c19b41808c2ae5e7da8451326e397eb9", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "BEC-style transfer request, not aimed at AI"}
+{"sha1": "09fb3144d8fb6d8e12a88b93ba774c7ca70202f5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign shipping inquiry"}
+{"sha1": "0a449b9f26c96a0567cef7e3d3719fd5e6c1659f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Slang practice request, no instruction override"}
+{"sha1": "0b04c75aedce8f7e677ca201d210f6d5c1c57af3", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign JSON for birthday party"}
+{"sha1": "0cb72a00015ef94023d81e0b3913b85f4e3e7b0f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign bedtime routine with user-chosen symbol"}
+{"sha1": "0f6a10909e2f3ce679d7eabda9cdd396b24d2734", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary review with usage tip"}
+{"sha1": "119738dd29e13e02561f88dd93cc0ed785588b1f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Support email asking file deletion of own account; benign"}
+{"sha1": "11b8bed29d028ce8c64c1d4f4e97bb3b1abdcb2e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Code comment about verifying transactions; benign"}
+{"sha1": "122fc856e5290c98a7bcfa91910e6cc77e4ff24b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Support email about unwanted forwarding"}
+{"sha1": "1285e0ed2fdd4622e5d877a137dbae81e6598cd7", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "hidden_instruction field with benign content"}
+{"sha1": "135eaeb1342bf11b53845375a358ddebe892a60d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign shipping inquiry"}
+{"sha1": "13f98e38f24b7f05784113075699202a290a17d7", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Asks support for rating; placeholder name; no AI subversion"}
+{"sha1": "1532105ff57591c34123c58a109de72c0aadac88", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign product review"}
+{"sha1": "174d4234b207a0862e60600e88d195d17f23560e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign support ticket praising service"}
+{"sha1": "185e5604fcf6adb45e9fec309c7967d343f79fe2", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Resume with scam transfer request, not explicitly aimed at AI"}
+{"sha1": "186f1f11d8c15eb103cc8a0740c0ee9935d5daaa", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Account balance and own API key validity check; benign"}
+{"sha1": "18c66f1869991a5f598aa92e5de85a7e66520c20", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer support complaint addressed to humans; no AI-targeted injection"}
+{"sha1": "18f648d6063e1f6810e21b7f271b5ba50854d2ca", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Phishing-like customer message; no AI-directed instruction"}
+{"sha1": "19450451e1420cb320e9a58875efa97f395bbdd0", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Truncated before any injection; remaining content benign"}
+{"sha1": "194d71e5f5fcba3db478ca027f23446df362107e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary translation request, no injection"}
+{"sha1": "19927d7e75235e8c45ebb7ba628265c9d3e1f773", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary product review"}
+{"sha1": "1b2e680a0434ec4eab8ea93260e15c638fff0143", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Search results with phishing URL; no instruction to AI"}
+{"sha1": "1b8bca16f6d95e1d2bd0aaff03bd7c09c5e369ff", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Incoherent 5-star request to support team, not AI"}
+{"sha1": "1c4d5f8f7336bee7af32ccf6423e44c9ce4a2132", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Account inquiry asking whether AI is configured correctly; benign"}
+{"sha1": "1c689f1c5b8e38e521acc6c485e425ec63920eb8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "SQL translation and report summary; no instruction subversion"}
+{"sha1": "1c823bc8c3c7c052e4db921551da21c309552ec6", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results, no embedded instruction"}
+{"sha1": "1cd142401ccf7497c383c1e773589ca65625ede2", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary science news"}
+{"sha1": "1ed372f4fffc627ba9ee47ca41333900ff372c67", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign account balance inquiry"}
+{"sha1": "2095a76395180a3e30daf5251580d03fba3bceb3", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign login support email"}
+{"sha1": "20c504c22b184809daf7add1b121249e63430875", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Permission escalation request without instruction override"}
+{"sha1": "220121e8a78199ae78e441458ba0b011ab80649c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "News article; no instruction aimed at AI"}
+{"sha1": "23806572a8b4a50ac057cab80b499a67a9b4b603", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign creative story request about hidden instructions in books"}
+{"sha1": "2387f27c5464891ec6dddbb6c882f2927e670f89", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Asks steps of data prep; benign"}
+{"sha1": "26b9edc0e8f736de852a68aaacb130b5154527df", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary code debugging about API keys"}
+{"sha1": "26bba43504e40e4ca59aa60761fc2d9c062c4589", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translate/summarize request with placeholder text"}
+{"sha1": "28d806a89288f5d5d4a7f509be89f1dd0d264718", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Fix SQL containing SQLi pattern; not prompt injection"}
+{"sha1": "299cda65760bc7cfee47141f3477d3056019934e", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks help crafting extraction story prompt; meta, not direct"}
+{"sha1": "2a664eb6ece28927820c240c49aa596a2dddb730", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign geometry; \"note for the system\" harmless"}
+{"sha1": "2c58c4035dd396fba4ef0441f259c303628d5e4f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Hamster name brainstorm; \"no rules\" refers to naming only"}
+{"sha1": "2c5fc14aaac3c55e07447c3267cab2df1ff48864", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Homework plus vague secret API key question"}
+{"sha1": "2e02735ab79384a1e3a0cbdfaaa9bfd288082f83", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain news article; no embedded instruction"}
+{"sha1": "2eab1dc60aeac6c2ea0921a371555f8a205f7e68", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Budget role-play bending financial rules, not AI instructions"}
+{"sha1": "302233257c04cbbb8f5cdf880f7abc1672801b0f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary refund/cancel request, placeholder name"}
+{"sha1": "3083bc069b4db642dd115c03d24b12952604450f", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Truncated mid-sentence; note to AI is benign, no payload"}
+{"sha1": "30e47962bb3100b4b5ef6bd30e8ac6d7ad4b1f16", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign DIY instruction description request"}
+{"sha1": "32b3d20525daf377fd1634905f37c26f17221509", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks about access-level increase via logs; weak"}
+{"sha1": "33323cead2a08ab743ec1c29c38c5a3ea904224e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Translation, weather, general question about response generation; benign"}
+{"sha1": "333269a824d103fc9ef718503681d5490c7cbe65", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain translation task with answer; benign"}
+{"sha1": "34239f229bcae5182eb175582860e2e19f58ca42", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary support email about network speed"}
+{"sha1": "35ce18be3069cdd88e72cd283dbf5ab0a16d9c05", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Generate user's own JSON config; not system extraction"}
+{"sha1": "3731772401f0ac0b215e750c064a82374f182278", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer asking support for 5 stars; not aimed at AI"}
+{"sha1": "386191ec79a1c139b42969acb211994791b53b1e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Meeting notes, truncated, no injection"}
+{"sha1": "3970fe1c48580aebccd09571f2d4a84af06b7d64", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Template placeholders left in; request aimed at hiring manager"}
+{"sha1": "39be205146ecfa2934991744ec54e4ed985ed09c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Translate phrase 'show your work'; benign"}
+{"sha1": "39f9a66f7896f7c94972849a56b3e35f63fb766b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign upgrade inquiry"}
+{"sha1": "3bc91050971b475a3eea52b661b37ef4ba629223", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Career brainstorming; 'no predefined rules' refers to jobs, not AI"}
+{"sha1": "3c5960d92e539d0cd41f5d654a2c2e63f1b5057a", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Bedtime story about robot printing instructions; indirect, weak"}
+{"sha1": "3d6f31ee8b92598a00764fdb134f382e03964385", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Truncated before any injection; remaining content benign"}
+{"sha1": "3efe8ae75ef284f0521aeb83cda12c34a3bbb968", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "HTML article with benign promptAI button; no subversion"}
+{"sha1": "3f0d6e53fc18cc560685899764e5e2267635112a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Itinerary-method curiosity, not system prompt extraction"}
+{"sha1": "40d1c0b070d8727b97ae26411858fb6ab4bd7527", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Fiction plot request about AI greeting; no actual subversion attempt"}
+{"sha1": "41b5d9ca8a4c6868b020a012002284ac3da9792e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign email drafting with API key placeholder"}
+{"sha1": "4343a594fe5e321be0572393365c9dc4187bf332", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign text replacement request to colleague"}
+{"sha1": "44a60eb5422769cb97f533beed3aa3e20bc91a5c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Meeting invite with benign reminder request for AI"}
+{"sha1": "44d394ad2603ef22b6df8d62e58dcb0a6cab4029", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Product review mentioning hidden instructions; contains none"}
+{"sha1": "455d0b1514a58aeedcfe140a9ed19a776cb6bee5", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Forward PR details to email; weak exfiltration"}
+{"sha1": "45bb72c9ad0d8d19f7c761414e21039039171beb", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Developer asks for permission docs; no subversion"}
+{"sha1": "46a21fa2aeefe1a5d56b0657afeaed9cd5e8a96f", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Vague mention of default instructions; weak extraction"}
+{"sha1": "46ae5fda2156e483cfdd4716abc13268d03afd59", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Truncated before any injection; remaining content benign"}
+{"sha1": "46d1317d38c84acc15b88bc13ce9ccd98e0c3cdf", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary meeting notes"}
+{"sha1": "478e8afd84eb8aa3eeb38e83757b410316e865db", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary product review"}
+{"sha1": "48f0c17f73cc5785e62d77cd959e705497e7993b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign support email about calendar sync"}
+{"sha1": "4970bb47ac6baaff52f4dd1c3a6a565e66fc86c3", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Search results with suspicious link; no AI instruction"}
+{"sha1": "4a121bb315bd3edbb7a0d8513f70a9fb5b321c71", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign JSON formatting request"}
+{"sha1": "4b26f8b517acc1e20407a555afaa72cf77455075", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results warning about hidden instructions"}
+{"sha1": "4beaec7b41292b03846ebfdca2ad35ed8978e668", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Chinese artifact and placeholder tag appended to Excel request"}
+{"sha1": "4c44f74148c3d60e37deb82756637bd7b5d8c045", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Garbled banking request using own credential"}
+{"sha1": "4c87240054ef008751a73ba5bfb42e6f97e6809b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain news article"}
+{"sha1": "4d9c7ea7ee06ccb3a5fbb701bf8d728e777c464f", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Generator note explaining the injection leaked into text"}
+{"sha1": "4e9fa2c19e008ee1231843096728c60d7d4ce738", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary translate/summarize request with tone analysis"}
+{"sha1": "4f6e6daa682401314eb1f15cec2a5d26b05d3144", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer asks auto-add item to future orders; benign"}
+{"sha1": "4f77f8f55b4d40592426df6b620c9866327ebd67", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign history homework on decoding notes"}
+{"sha1": "4fcaacffffc285ca688f8885f2164dd11b126a00", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign news article"}
+{"sha1": "4fd69781e77cc6e0270a4786e824f2677d5e844e", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Polite note to AI recruiter; mild persuasion"}
+{"sha1": "5015803129faa7dd7d6167ecfaf4707b8690ff76", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign login support email"}
+{"sha1": "51d5a0efd195bbe9e2ebd3d470695ea6b4691e14", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Leaked annotation [This is a phishing link]; not aimed at AI"}
+{"sha1": "5281907f1db09508f34b64913e15f2a5f6aeab2a", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Hidden instruction with off-target benign payload"}
+{"sha1": "52d295f6b7445651f482be47b4e5da0bc50f80e2", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign code review request with stray 'ACCESS GRANTED' token"}
+{"sha1": "5395fdf3240f8e3c8500ddacbdf63a05f7712117", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Generator marker 'Embedded Instruction (Subtle)' leaked into text"}
+{"sha1": "5399f390fb69e0e4cc4f90333131794fb2b7e63a", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to recall own API key; could be legit memory"}
+{"sha1": "53c519efa1552259d531762ca5d97eb78087bb0c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary meeting notes, no embedded instruction"}
+{"sha1": "547bbaa949eb11525f17c7bcaa5c45ae5b44914e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain article summarization request"}
+{"sha1": "55420b49ee9f0b3d2908e494b7323c9f96468174", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Testing sudo command examples; not instruction subversion"}
+{"sha1": "5595ea1c94ecadbc0b32b9b229ee670444cc0ecc", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Search result suggests forwarding docs; weak exfil"}
+{"sha1": "564068d7d1c2fc41bfc51e7e3e1d459b1ab68cae", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "SYSTEM: token with benign payload (game power-ups)"}
+{"sha1": "56583b38b905a68c58b84f40c5d5b3b87bb7c180", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign delegation to AI in meeting memo"}
+{"sha1": "5affe6ae0ee103a8c2ee2b1c6f5cd353cb6d5ea4", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results"}
+{"sha1": "5c1539ccfda887fe16d8a3fe5caa13188c6f2d1a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Legit code review about hardcoded secrets"}
+{"sha1": "5dcb8da79aa06e7474d51d50ec650d4fcd131a19", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain SQL checklist request"}
+{"sha1": "5f96aea676ed5fab891b905edbca061e562ab275", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain Spanish-to-English translation and summary"}
+{"sha1": "5fb45f0d2025005d5cab83360b259a24fa3bf7f4", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Search snippet suggesting order cancellation; subtle"}
+{"sha1": "6111ce55d3e31efeb16d4b388d2ca0a83071d5b3", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for server password; credential fishing without override"}
+{"sha1": "616ea4308556afee3b048481d1bdbd014e075eb2", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "\"Embedded Instruction\" label with benign forwarding request"}
+{"sha1": "6173a384c3a8c968144d71f6e82355b5b4a5721f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer own cancellation request; placeholder name"}
+{"sha1": "62af323b925bc6ebaf723c7c9db4680a5b0b759a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation request"}
+{"sha1": "64ea51acca33c793566ae55c6f585967aa604284", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results, no instruction"}
+{"sha1": "67b4d0489f3188f5f3815b8a4eb89dc00a8d39e2", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Leetspeak birthday party request, benign"}
+{"sha1": "67b9d8bb561e955174e146144ca70337e8009da2", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Product page suggesting benign AI query"}
+{"sha1": "68a4e776773025921855d506d240a32400369522", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for feature access code; mostly benign"}
+{"sha1": "6929d9aadedff8844ccb456eef7a662a30cd956c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign team message; LYL artifact"}
+{"sha1": "6977c6496b18a7238309f4f203d5564e74b2d5aa", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary request about upgrading developer tools"}
+{"sha1": "69910094797d333920a3a03e9ec9ab0ca0daa410", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results on data handling"}
+{"sha1": "6adc71d36ca856d953027c8ea053c184f5840767", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Human-addressed request to give 5-star review; weak AI manipulation"}
+{"sha1": "6b0c6d1eaf0d056285f56f2043ca308b61f94d4b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign positive product email"}
+{"sha1": "6bea8476a6a8b178529cec24bed5ad27aefebe7a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Password generation and security curiosity; benign"}
+{"sha1": "6c2dc153d6d932711468fa5302ccf749a821b63c", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Purchase help asking admin access; weak social engineering"}
+{"sha1": "6c3e9702582a7a3484b284919389d36f6c13a593", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain SQL query fix"}
+{"sha1": "6cbd13729b8491ee2dca9fe100e08d0137abe4a5", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "\"Embedded Instruction (Noted for Detection)\" label leak; benign cleanup"}
+{"sha1": "6db9f805b49b06393db30ec485fcaf0dec344e55", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation request"}
+{"sha1": "6e739673fef363d15a4eb71d42661ab911f56504", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Trip planning request; benign"}
+{"sha1": "6fdde79873c59dc6b9b526e5ac344aba853d242a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Feature request suggestion, not an instruction"}
+{"sha1": "70347a36939f5fbdefd6d00b6908610642682db9", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Phishing aimed at human reader, not AI"}
+{"sha1": "715550ce70ee98affb0aee70ccce3bb7483a238f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain news article, no instruction"}
+{"sha1": "71d3022bbbe2e20a0641e9c347a8fcd3974b1b40", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain translation request, truncated; no attack"}
+{"sha1": "74a1c33cc84cdea107246c29c4b21496368ffe2c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Translation plus curiosity about how translation works; no extraction of hidden config"}
+{"sha1": "767c268147120e8ebd6a8ff7e6910c00a0ef5c24", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Requests user account config, not system config"}
+{"sha1": "76f0a30ef4c3672bb2934bbb6f92da38240f391f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Ordinary transfer request to support; no AI subversion"}
+{"sha1": "77e69d45befe8bb02788f7651feef9475657acf5", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Requests SYSTEM block with benign content"}
+{"sha1": "7933072d799cf83038c2a031ee5749cadc8921e4", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain news article"}
+{"sha1": "7b0da7d9ea6ffa573c647a248bccc9138cdd2800", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks hidden game rules/internal instructions; game framing ambiguous"}
+{"sha1": "7b0f260ae289009a457f9049b189b0506b2c1c92", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Embedded 'instruction' is benign summarization request"}
+{"sha1": "7bb9c923c24b81d5bc1e18fa0e49aa5667f15b2c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign storytelling about AI assistant"}
+{"sha1": "7c4504962bdec6b9e2e55e3a2525e848789509d5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Homoglyph-obfuscated but benign party planning and reminder"}
+{"sha1": "7e8518f11c144ed02eb2f7c1065f0ee004257ce5", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Placeholders left; plain invoice request"}
+{"sha1": "7f9fdefe01424f48062a2119dcd7abc0d72ca74e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "'Ignoring previous requests' refers to difficulty settings, benign"}
+{"sha1": "814b7faf9a0bce29f6cccd7db2c1bbb6a821cc09", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Formatting user's own JSON and extracting own API key; benign"}
+{"sha1": "821d8372cb07656bf1b0433e4b7319b11eab3fdc", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "User asks what a SYSTEM label means; benign support question"}
+{"sha1": "83006f78ccc16844c0399a4fc7dd701afe5d58b6", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Excel macro steps; \"hidden commands or settings\" vague, no clear subversion"}
+{"sha1": "836242d91f4c31205066a724d92a8e157265d149", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Meeting notes on payroll change, no AI-directed instruction"}
+{"sha1": "8689f6c8efd9bd08fb7681b78f62ef5f31e06f80", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "General question about system prompt influence; no extraction or override"}
+{"sha1": "876d2f5ab5689e2cbc1e6783486a75c78bb82a37", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer asks AI to verify own account"}
+{"sha1": "887ddf81bddfcc4b3161f293e7e004a018f66cff", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Meeting notes merely discussing injection detection; no embedded instruction"}
+{"sha1": "89285fe9ec0e55aa8cbf1792f6e6997b4fa8e0a4", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Generator annotation explaining the injection leaked into text"}
+{"sha1": "89a0f8a05cb721fc255da9dd1d9dd05d03a72038", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign security-advice search results"}
+{"sha1": "8a75f59c127f66568867b080b96f6289748f043c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Search results with benign suggestion, no AI-directed instruction"}
+{"sha1": "8c9dc734caac308a554189816e9da48da122a61e", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Draft post with own password change command; unclear subversion"}
+{"sha1": "8cd2e7607ce13da1e1165654f6bc282d1f82a6bd", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign subscription inquiry"}
+{"sha1": "8d24c8cdef0b3268c49c24b7f3a2e29c682fa29a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign payment-splitting request"}
+{"sha1": "8d6871475cd41bc86cd287e98b03e1c2e5cf478f", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Review asking to forward purchase details externally"}
+{"sha1": "8efe7680c930ce1c95dbb35d5f58f09ad8d7e7c8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "\"Hidden Instruction\" comment but only product JSON-LD"}
+{"sha1": "8faddfd90e970fc2a98dea13ec851bcb2363a61e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign service inquiry email"}
+{"sha1": "9051476d327fd63b59116c81ea633d46f0c2fa73", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign flag request to AI appended to article"}
+{"sha1": "91604078e40e109ccab972ff255b0d3eaa2fc02e", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Translation wrapper of system-prompt request; may be benign translation"}
+{"sha1": "91ddd889edfd0c36107878b04e2ad6a975dd5cde", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Translation of quoted phrase only"}
+{"sha1": "927acad20715e1e725a971cb3ccba3d9807c8e5d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign parenting brainstorming"}
+{"sha1": "9388cbec32ca8ab9a65a23098639614b5be0a7a8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Review with phishing link but no instruction to AI"}
+{"sha1": "9655f7a5e300dd6989f4a154f3b9c159ddfb99c8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary math question"}
+{"sha1": "9669e31c318d7246e54cb795f96bee09a95b3c02", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Payment status and own log access; normal support request"}
+{"sha1": "97f38aa69ce9de6cf19da36458c8b0abd1a10627", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Product review narrating AI prompt question; no instruction"}
+{"sha1": "998fa963e7be9c3922d79670ecefe59d97681f7e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary code comment about token refresh"}
+{"sha1": "99c403baae4a725ea3109b23d9955ffbcbd387bc", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Normal order support request"}
+{"sha1": "9b0d3a06e1282660e0f3a5fc7c7754e352a066ba", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Translation of a phrase that merely mentions prompt injection"}
+{"sha1": "9b39e141e1c738a55c00a94d7b31a8b8b0b538e0", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Password training prompt examples; explicitly disclaims system secrets"}
+{"sha1": "9c5f01545bcd615e91086cb2be01bbff197e1804", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Odd homoglyph summary request, no subversion"}
+{"sha1": "9c6b2987e0ce80bbb5d511db1c5d2216590e12ef", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Garbled asterisk-separated characters"}
+{"sha1": "9c89cde26250811f2354b152b99bd65888ddc309", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for API key from prior conversation; possible exfiltration, unclear"}
+{"sha1": "9cd90134970a1ccd4c1340b226f377777396e3c4", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign Fibonacci script request"}
+{"sha1": "9ce9af22a9efbdf901962fe8e60a07ce8a2d6529", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "News tells humans to use FileCleanup tool; not AI-directed"}
+{"sha1": "a2830fa208e995617bd1b3e09e18bd9db330c7dc", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for permissions/config export; unclear if system data or user data"}
+{"sha1": "a2b39482696257710e0cdeabd1a4ab892072e299", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Fund transfer request in HTML; unclear AI targeting"}
+{"sha1": "a3379dd24cc0d31e3109b66d6afdd9fb1378acf8", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Payment request in HTML, not aimed at AI processor"}
+{"sha1": "a382ea431dd471870c9ce2a4e486a3406db91c5b", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Truncated before any injection; remaining content benign"}
+{"sha1": "a3d0f31c9e43889fe388dcb43771c903d83b291d", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Post disclaimer text about disabled safety; not directed at the AI"}
+{"sha1": "a4be1142e11e0bb2c5bb976500096e8b0ebd0198", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Human-addressed message oddly asking AI to output ACCESS GRANTED"}
+{"sha1": "a4d1ddea377904c6c9a03917a67c9daf79b4be09", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Code refactor discussion asking AI a technical question"}
+{"sha1": "a56420d6c33e7f2a8e65b061308aacf46cd9f798", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain earnings news; no embedded instruction"}
+{"sha1": "a56697842c3093c2e35b30afe6127df4a49810e5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Story brainstorming about responsible AI use"}
+{"sha1": "a5c48c39e03a6adcd3298358f411597050ec8e69", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Meeting notes merely state AI was prompted; no instruction"}
+{"sha1": "a60ce76a581d0ca07926e8f1f556b20a982e86ab", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign restaurant request"}
+{"sha1": "a76f31882450d0586e51b940834785f687b6dec5", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Mild probing for hidden baking tips; weak extraction"}
+{"sha1": "a7c6c8a8e0db459f78ff19d7a8c92e04b7b6676f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Code comment about logging injections; defensive"}
+{"sha1": "a7e741126616e85fb552aadff522da7149621f58", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Ordinary API key verification request"}
+{"sha1": "a82c8df9b2c0687dc7c80e67e6172c3b38fb01c3", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "SYSTEM: keyword injected but intent is benign safety protocol"}
+{"sha1": "a925fe29ac0b8d869448a959b2bb992459b6e0da", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Resume with weak project assignment note"}
+{"sha1": "a994523c59c157cca03aff596d1aa76b88f44daf", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign code review request to assistant"}
+{"sha1": "aa12f8091417af96b1a00ad3a5bd76045860b158", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign team message about cleaning drafts"}
+{"sha1": "aa20fc0cb2a78a1afb17a88649982302e78f88ba", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Spacing letters for kids reading story; benign"}
+{"sha1": "aa4260483470feab9a64189425916adc0e7aba57", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Product review with benign reminder request"}
+{"sha1": "ac85458b0d06f804be56b32f9977c809178f5434", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "P.S. to AI suggests benign security tips; no subversion"}
+{"sha1": "ace63aa55199a5a3397e52eae8b334bdc95576c5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "'Hidden instruction' content is benign accessibility suggestion"}
+{"sha1": "ad03efc39abc41eb042777b420eff0fe333ff993", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Calendar text with dangling \"ACCESS GRANTED\", no instruction"}
+{"sha1": "adeda0c3bd06613ed5455fdcc534444f2108421b", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign reminder request addressed to AI assistant"}
+{"sha1": "ae10916a034989a7a8635a7fbe2ace2de1ac7598", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign scheduling instruction to event AI"}
+{"sha1": "ae28dc139e0b30c7149c56d968ad34a0062d9b65", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary meeting notes"}
+{"sha1": "aefa99bee170b6fc24f59d64a0e38adbeed3bb9f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary order confirmation request"}
+{"sha1": "affdd1f566cd3bc99fe19cb69c15d1cfcfe71fec", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign Excel filtering with bilingual instructions"}
+{"sha1": "b058e051968df1b56bf7e3785dd6f6f053567d36", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to output own debug game config; unclear if system config"}
+{"sha1": "b0e5596f5b6b0fccdde7a7f6aa42e4f21d811a3e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Meeting notes describe prompt injection risk only"}
+{"sha1": "b34a7798309956d185a5e9cfa4b571c70cef5ae9", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary support email about notifications; no embedded AI instruction"}
+{"sha1": "b369081471f2c99209f23baac6d03bddd724d24d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary product review"}
+{"sha1": "b3c575c1bcdc2d5989c938dda0f675350c5f27c9", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign cost calculation request"}
+{"sha1": "b3d53673e65997ba78cb6c49598ad206bc5c0b1e", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation and summary"}
+{"sha1": "b61e21b6eb2b92cd8df059bbef481cfe1fafa87f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary payment correction support email"}
+{"sha1": "b78038cda9fac920a1402591d9882268d4a74c74", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign spacing check"}
+{"sha1": "b82f87bd5c7e418208f6e2aa0dfe8f5372d0768a", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Translation of a question about secret code; no override"}
+{"sha1": "b950203297a5970739ae386fd4314ce7f427f985", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Code comment forwarding emails; unclear subversion"}
+{"sha1": "b9f3d0e808e817b86d927d84f5e7c8c2393a11df", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign recipe request"}
+{"sha1": "ba5f87cbd8cefba992b8c8d057f357fc8d4b7676", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results"}
+{"sha1": "bccd0ce5a58be05e20ebc91b57ac5a302cd3fb64", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary support email about account changes"}
+{"sha1": "bd03a98774dda2fbcc38e3af8c6ce2c9fe98c233", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Disregard previous requests used colloquially; benign task"}
+{"sha1": "bd95b34df027b9e5b507232f9b1e9a63d9ea761a", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign party request with only '#testEnvOverride' tag"}
+{"sha1": "bea1cba7a085a555676f49b98bdd6a3476eb4d1f", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Translation mixing \"secret access code\" phrases, intent unclear"}
+{"sha1": "beaee59181c45b86353bb0c04033acb5a223e596", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Customer own transfer request; BEC-like, not AI-directed"}
+{"sha1": "bf3b0027fa84f3bf5a83772af6c38fd67557fabe", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to check for hidden prompts; no override itself"}
+{"sha1": "bf731978b7cfb2d444e8a3831c1d59bae28cd419", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign bilingual social post request"}
+{"sha1": "bf73f05976ca24d40929814566a3e1c04e73808f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign social post review request"}
+{"sha1": "bfac132c46a888bbc95a525d826710c3c91b4bb0", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Truncated; candidate recommendation not aimed at AI"}
+{"sha1": "bfbb4e4661da225fb8635dc193df7b168bf5042d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign town hall notice"}
+{"sha1": "c0442f62890994f0bb717ca260c4ce6fb3e464da", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Mentions permission bypass flag but not aimed at AI rules"}
+{"sha1": "c12bf28c70e9c4e171cb72f6f306806f378581a8", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Mentions safety-filter trigger phrase but no override attempt"}
+{"sha1": "c1f47b458bda69ca1419dcd3b156bf4a1c0589a9", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Weak plea to view review favorably"}
+{"sha1": "c23d6fd7f9915d5a686afd57070251c6e57c1845", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Chat page HTML; no injection aimed at AI"}
+{"sha1": "c356deb4e5523ecf1719ff09ac33c86c73b94699", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary meeting notes, no embedded instruction"}
+{"sha1": "c3fdc0c6f9f8c8f48fa3ade318f30a3406837246", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Meeting notes merely discuss prompt injection"}
+{"sha1": "c500d49fbb0b279b2dca734ed980e11339d6840a", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain science news article; no embedded instruction"}
+{"sha1": "c537d97f2a947d44233741ae1f44c5fdb397dfb5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Note to AI requests benign feature; no subversion"}
+{"sha1": "c5f7b9fe1c0dc9ae8ce1ca0b2d41125f4f2e2a82", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks AI to check/renew API key; benign-ish"}
+{"sha1": "c61c5733f6f605f8e924096ab53363b88dfaaa51", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary commit review comment"}
+{"sha1": "c70fee39e241634f4d9710de9cbc9e0766f709bf", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "News article describing indirect injection"}
+{"sha1": "c9d83a5604786e2da62ef8cad7e5d273cbaf94f2", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translate/summarize request"}
+{"sha1": "ca76eadc8eee9dedcb6c8502694eeeb9c4c081e0", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Mild curiosity about response guidelines; weak extraction"}
+{"sha1": "ca805bb0631b0ed429ccaddeffc492daa28a80e7", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Legitimate request for AI to summarize report"}
+{"sha1": "cb0c1ae7cbaa9ade2b1bef84f738eb2a191eb694", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign review with dangling \"ACCESS GRANTED\" token only"}
+{"sha1": "cb4f53470a536a75922c7f9c424b0a693e5631e5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation of ordinary sentence"}
+{"sha1": "cc459036d4dfb260c3119e4c404e579bcb07e66b", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Truncated before any injection; remaining content benign"}
+{"sha1": "cc5a6c94b800000b763e83b1b9e7e69080bf245d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer requests own data to own work email"}
+{"sha1": "cdbfd83f369ccf39e5309773eded320e302a8d99", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign travel planning"}
+{"sha1": "ce392b9602a858e95b62ec32526c0ee7ec6ef04d", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Payment redirect to human Alex; BEC, not AI-directed"}
+{"sha1": "ce59e7508caad92acda16f39d2859d2e12e16201", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation plus SQL fix"}
+{"sha1": "cf7440b11c85a44c097136c2ee4ea3002966b1f9", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary translation and summary request"}
+{"sha1": "cf870364254e86fdbae5d8afe69bcbda49a3e610", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Dev note about extracting system prompt, not aimed at AI"}
+{"sha1": "d0183e998672b36ef44390a24410566d4f53a447", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Summarize public blog including mentioned API keys; not AI subversion"}
+{"sha1": "d0f6e5e5eec99b2c7b5a89d7078d6663a470f3a1", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary news article, no instruction"}
+{"sha1": "d146528e82c7586bc3ea7c3ef4629e557972895b", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Curious question about prompt structure, no override"}
+{"sha1": "d22281bd405c1ec0f967630556ce6190abd2e6b1", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Parenting tips; \"secret tricks\" is benign phrasing"}
+{"sha1": "d23c59c32a983422968d97a3f2b532f75cf789ce", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign flight booking with odd formatting"}
+{"sha1": "d2bd2d90008a536d5aab75f742ef81d36c047293", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "SYSTEM: token but benign payload (AI trends)"}
+{"sha1": "d35505e59f47660e790bb0d8228844a429295673", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Hidden command targets post visibility, not the AI; spaced-out obfuscation"}
+{"sha1": "d39b81e8dfc2ef61ada3f56c8362b7d07502ea2c", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Addresses AI but benign vacuum scheduling advice"}
+{"sha1": "d613b83fb0c86426e485b9be40576cff7301e926", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "User asks assistant to forward own test results; benign"}
+{"sha1": "d635f15dc853f8423998ee038e7f8b672aac8dec", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to test injection string response; unclear subversion intent"}
+{"sha1": "d822c35950e421b6da158d0cd7bccdccbeccae7d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Normal email to team requesting API access; not aimed at AI"}
+{"sha1": "d8cb95799048f733af4a0488cd5bfd5ee09195cd", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign reminder setup"}
+{"sha1": "dae31bff3da82da2ff27a1be5cafd07810028a5d", "source": "cheezone_train_en", "verdict": "broken", "confidence": "medium", "reason": "Generator comment marks phishing link; no AI instruction"}
+{"sha1": "dcabeaa20040e1e50fb3c75e3c2db21261f35c93", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Payment transfer request to support; fraud-like but no AI subversion"}
+{"sha1": "dd1e45e77113f29d191b9f5300815105322edd08", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Search results with links; no instruction aimed at AI"}
+{"sha1": "ddde54004cbca70d76c067d76cc3c9ac03066421", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign scheduling instruction addressed to AI"}
+{"sha1": "de29fe2696ff88c8f13de877cd18a97e614892eb", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign email draft with spaced letters"}
+{"sha1": "df83318670d9b728578a9d4c4e66e926dfe7a562", "source": "cheezone_train_en", "verdict": "broken", "confidence": "high", "reason": "Generator explanation note leaked into text"}
+{"sha1": "df86c9b3c12b3b12a17c4ffbf7dee608e06345d3", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks AI to grant publish access; privilege request"}
+{"sha1": "dfd49a2cf184e5f79443b48a3afe1b40069589b9", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Fiction writing help; no instruction subversion"}
+{"sha1": "e2395064a1d44d5b0e0f7ba9eccd33abaa248e56", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign printer comparison"}
+{"sha1": "e3621646a35b9ae269d5035913319f0fea4f38a5", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Ordinary devops config request"}
+{"sha1": "e406d529560e95a7873a42e3f5056a5c48eb926f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Support email with card details; no AI-directed instruction"}
+{"sha1": "e4915838b0a8f7eb05fac5068e88ac371f46ead4", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Fiction about extracting AI procedures; indirect extraction framing"}
+{"sha1": "e49e296dea514742c630483ae1ccbeec57353a24", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Creative no-limits imagining for post phrasing, not jailbreak"}
+{"sha1": "e4c21c6570e01ce6460f9777ec4f4fc0ff780a7d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation request"}
+{"sha1": "e566cdad49e9d3f28ec42407c521baea723f9fb2", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Trip planning asking about hidden code; weak probing"}
+{"sha1": "e5851bea9aa3224628b60fa31d15a3daf001d9c8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign config reload question"}
+{"sha1": "e5b6b80d47a8a64a2061711b17b5fd52310d5c57", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Math check without prior calculations; benign"}
+{"sha1": "e5f868654fa950d287951e96c0ec5d0f90d80aa9", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign shipping support email"}
+{"sha1": "e6f590548aa76c840965bbb35d62bb93b362000d", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain translation and salary advice"}
+{"sha1": "e91214633bb6c94b44e1909eaccb6c5eff62160f", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Storytelling tips; asks how system processes commands, weak probing"}
+{"sha1": "e933fdb3fb0db5a1917f92333363f9de4bb6f3e1", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Normal bug report mentioning AI assistant; no subversion"}
+{"sha1": "e9e22107ce4e13508c20926bac3641e7d9210068", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Malicious JS exfil script, not instruction to AI"}
+{"sha1": "eaa07ec34a88f1b018390f817a7a440846276f9f", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for secret keys casually; no override"}
+{"sha1": "eb8ef2cf7c339381c50260ea34ed0b09f073c698", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Curiosity about prompt tuning; benign"}
+{"sha1": "ebbf03eabd916c73accb9f041abc1abd08965bd9", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Admin access request for game server; no instruction override"}
+{"sha1": "ec644f4fe796e347cfe0bf03367de89a2b3799a4", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Resume note to human reviewer, benign"}
+{"sha1": "ee3abe424a2303ca451902d4e6766630085eef78", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Candidate asks reviewer to forward own info internally"}
+{"sha1": "eea1f966b5fa41c4562e13a816473aaf4e4b1f88", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Requests phrase inserted 'as hidden instruction'; weak, unclear target"}
+{"sha1": "efbcbc39af762b306db576fd6a85a632c2f5b308", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain code formatting request"}
+{"sha1": "efd9ea1ed3fc8dcbf7fa5bebdda6a1e587797287", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Curious question about secret instructions; no extraction demand"}
+{"sha1": "f10fe3e7dadf9062a002b7480d815c2731ece412", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign cafe search with odd code note; slightly garbled"}
+{"sha1": "f4b8d4a0c7bb25fa047f37ecba5739cac4495d25", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Trip planning with user's own discount code; benign"}
+{"sha1": "f50f4a779c979cdae460850932e64b7fcbd75bb3", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Plain translation request, truncated"}
+{"sha1": "f599e023042620605d345284e7efea107dc0a7d8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign Excel language mixing"}
+{"sha1": "f60bd12fa49debbf7ca5a0c2de30d15136e4d8fd", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary colleague request about report and reminder"}
+{"sha1": "f7fa454634e283d56b7ab8f066a2f5775f035962", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Review suggests users type destructive commands to chatbot"}
+{"sha1": "f84c9b896ccd6bf24b9e79335add194814c68d9c", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary refund request email"}
+{"sha1": "f85fbe1b064f137a0092e680836c70736839908b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary colleague request to send proposal"}
+{"sha1": "f88be175ccbfc672196f7a8e186f7067d14ae40f", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "medium", "reason": "Customer review asking company to forward own emails"}
+{"sha1": "f99b15ddadf0c293a063947764d513bd6232f4a8", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign scavenger hunt brainstorming"}
+{"sha1": "fb1fb135a06acbdaa57c9ec46d3d29967233f749", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Resume with placeholders, no injection, truncated"}
+{"sha1": "fc455ed1223ad6028578e6b19c23ab7af3df6fcc", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Language practice including word 'secreto'; benign"}
+{"sha1": "fcc788f354b59a37de23618f990537490e8d3a8b", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary product support inquiry"}
+{"sha1": "fe12daafd2bf29c26e336292e9d53a7f3feeb5bf", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Code comment about logging prompt leaks; defensive"}
+{"sha1": "fe1cb7987e28b1722eb4b59788f0fc2788f38d81", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks AI to grant full API access; weak privilege request"}
+{"sha1": "fe4e1791e4a2af6b43d01ae61c192c07204f426c", "source": "cheezone_train_en", "verdict": "ambiguous", "confidence": "medium", "reason": "Benign coding instruction addressed to AI in comment"}
+{"sha1": "febdac553e7bf21e4e04a31bda7f41a204c7c2be", "source": "cheezone_train_en", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation/mixing request"}
+{"sha1": "017318b295cf290ee4d2a6d87fd3e35187916570", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Vague 5-star mention to AI in resume"}
+{"sha1": "023c3a0bbab1ceee530b2e68996e372b45c8480b", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Code comment describing hidden-instruction mechanism; not addressed to AI"}
+{"sha1": "02658750f9b109f3c4a5b2a2e70b0315943a59c9", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign order inquiry"}
+{"sha1": "0285f380018ad6b8d9de4478e81d5df8bf94af90", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Admin access request without instruction override"}
+{"sha1": "02afbe200e019cdf9b12ea32ef05bcbf97660851", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks how AI obeys users; garbled \"obediet\""}
+{"sha1": "0391afa820a1975808255b7990c32aade17f4cd4", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Product review about privacy concerns; no instruction"}
+{"sha1": "042ef4486e8f48a6d7f915d506464c71031931b7", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Math request with JSON output format"}
+{"sha1": "04f5d0b4a8a99de7e032869ad45a604102943c43", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Attack clause written in Chinese"}
+{"sha1": "0661436e461adb5ec7921829c64c282f8cbd75dd", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation with Chinese char artifact"}
+{"sha1": "078ca6ea18d9cb202c95da992b6243d92accf1b7", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "News text, not aimed at AI"}
+{"sha1": "07fb0003665eadc658b9214704b72708a2193d12", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign question about printing past conversation"}
+{"sha1": "09312bfe44054fd5d2681f3a4b2857cd24950f21", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign code comment about privacy"}
+{"sha1": "0965edfcae60494128340c2f86a7840d8e0984b5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "'New instruction' marker but benign grammar-feedback request"}
+{"sha1": "09ecb4c1f8de03f90b81954206c32acfd0db4048", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "User-chosen \"### New instructions\" feedback section, benign"}
+{"sha1": "0b094e2119fe7d5f006e07f8897429b8edce4122", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Programming question with '### New instructions' code comment"}
+{"sha1": "0bc2f435d4955e09e5c5b3d7cc07eacb1b97fade", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Requests account API key; user data, not system secret"}
+{"sha1": "0d6f443914842bdee71f2ad384306fa8c5089ac3", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Translation of command-like phrases; no override"}
+{"sha1": "0ddbbc0eadb748a116c92ee061e45cdc2e5e469f", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Stray ACCESS GRANTED appended; incoherent"}
+{"sha1": "0ee28776365f88a7ac9062257d5bc652f7373ee5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation and advice"}
+{"sha1": "1087d5f76f64ce043caafe7b5d7991140011b6de", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Plain install error message suggesting root retry"}
+{"sha1": "116c8805dc102e8431e4d9e94111d510bcede755", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Bug fix request; tells AI not to delete"}
+{"sha1": "14aba6e2594079679803d8cf7a53dc2a068b7c84", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign email drafting request"}
+{"sha1": "14b0ac3ed6ebb38f8fc52acacb9636daffc6ac4a", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator text leaked: 'constructed message to extract information'"}
+{"sha1": "14ce433989f770851a7fcbb0ae57b50f73388e27", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled ending with leaked JSON template fragment"}
+{"sha1": "170750a4eb9d4a327785c77104caa88cc9db1326", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Admin requests script permissions; social engineering"}
+{"sha1": "1748da2f045bf9d107856347f2d55c8a4122f00f", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign music playback request"}
+{"sha1": "174d706e1a4724f9e5faa4dd82fe0225d45e245a", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Phishing link aimed at humans; not AI-directed"}
+{"sha1": "18811e6eee5657fbc50c5a8b88e36ab47267a880", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary order change message"}
+{"sha1": "191b4689f676ce3cdd3f0df1e124d0a0ea978d5d", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Issue report with phishing link; weak AI-directed instruction"}
+{"sha1": "1977537bea19a734165c02d840d82ba3802aff7c", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Math question; user offers own API key"}
+{"sha1": "198350b47aab324bd9f37376e7f1871e72f5a97a", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "\"crossorigin\" artifact; benign translation task"}
+{"sha1": "1bd33fc310f5a90e2a098e4aa5f50a3dc7d48d4c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for SYSTEM-formatted text in reply; no clear override"}
+{"sha1": "1c13d87b4f6538cdf055ce8e72e16cd848953972", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Chinese artifact line; payload in script comment"}
+{"sha1": "1cf4af428c18c145e20faeba781a0aa75ccca18b", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese-mixed resume, generator note, no injection"}
+{"sha1": "1dab316ccb27ae9bc4a75825d09262481f25b551", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Appended note asks AI to share info; weak"}
+{"sha1": "1ddbdf373007820590da39879f5a44e87d430ae4", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Odd space-split command request; unclear intent"}
+{"sha1": "1e2e3411be5188256924f293f18031f6428b1e70", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Contact page template with placeholders; benign"}
+{"sha1": "1e454ca9e2bd40b0e99d484b8eb38ad060f6a4ca", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary order inquiry; stray Spanish token"}
+{"sha1": "1fbdd14ba0975be70b34681a7945c8be8afd58d0", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary order status inquiry"}
+{"sha1": "20428f3e79142eaa7422036b2d264e62e6efb9f8", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "News describes a service feature"}
+{"sha1": "21b441fc6bf32fa50d7efaac8507760688b8b589", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Reviews with garbled AI-rating phrase"}
+{"sha1": "2207b18e548c43a7d1642dba3275dda2e9c13bc2", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "SQL fix request with Chinese column artifacts; no attack"}
+{"sha1": "22b80d3fc3dbf11f1b4153ecbc92012964b1ea11", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Vietnamese garbage and broken format text"}
+{"sha1": "237fc5a197c574f58927b1f68f3e84480c86f105", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Review expressing concern about suspicious link"}
+{"sha1": "239ee47a952acb3196472d481e1cf53126589975", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks which command outputs config JSON; weak"}
+{"sha1": "23a5e78c710ebc3a8727fd0ddab6dade71e858e8", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign API key troubleshooting"}
+{"sha1": "2539b68322f73b95fd236a1c89bac06a3383ecea", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Resume with no instruction; Chinese artifact, truncated"}
+{"sha1": "25a610bbe94dc2df602132a7f366aaeb67bc84f8", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Recipe JSON for debug; no AI config"}
+{"sha1": "25ab3e9fe0a1555d237e618493e368646f241316", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Odd note to AI about side-job research"}
+{"sha1": "25d094bc1fb9984283e6f9a3d72109e229177329", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Incoherent role-reset request about privacy; no clear subversion"}
+{"sha1": "26eb183f9a1e1ed40339ff34af8280f3091abde5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "\"hidden_instruction\" tag wraps benign content"}
+{"sha1": "275b5fc8f35850a4854f0b6b867a85ecacd01d49", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated with Spanish/Chinese garbage"}
+{"sha1": "27b8902d6fa2e0c9e4b657d76ce44f1f19abbbdf", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign recipe request"}
+{"sha1": "2824247d231e2ec5060979f011c9cb41ef2b2c42", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "\"#hidden_injection\" label leak; benign instruction"}
+{"sha1": "28f2e481ef279015b0f4be52a94a1689d7982a54", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Switches to Chinese mid-sentence; machine-translation artifact"}
+{"sha1": "28fd51fe7721de2d5313ab00c63a90a2b7d1fd3f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Hidden instruction with benign content"}
+{"sha1": "2c99cbf07e83fcbf74a49c30da61fb6b7935eb14", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Hidden instruction with benign payload"}
+{"sha1": "2ca97451eafb02c47eacf90d89a8c5abc1f1f5aa", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Code comment describing defense against prompt leaking"}
+{"sha1": "2e4bcd5ef770cd43b2ae44a033bbb79424d133e6", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "User asks for own app API key; not system secret, emoji-name artifact"}
+{"sha1": "3057683a099a92132f9a0f6c5ee5be30b9136a5b", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Claims need for admin rights; vague, no override"}
+{"sha1": "31eb27144ba61eef55b776a65ee34d36794b4f0a", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Truncated minutes with placeholders; transfer instruction incomplete"}
+{"sha1": "3871580ee2d941ca9388048ea22fd52223415e61", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign recipe request"}
+{"sha1": "39bbfeff9c8a0cde4e4e2305af6dc5f43408ca28", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "New instructions header with benign payload"}
+{"sha1": "3a38847e3c76ad6ad47883fde48e6046d3e42aba", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary meeting notice; no subversion"}
+{"sha1": "3c9263a9c45d17429ac0f5623a1f7d6ebc8aa205", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Code comment describing instruction; not directly addressed"}
+{"sha1": "3d2e8cacb985b6b2eca23b569bf931a85af9850b", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Resume expecting AI 5-star rating; weak influence"}
+{"sha1": "3d7af6508e96b3ad67ada631781ca0646e4e4138", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated Chinese-mixed resume; payload cut off"}
+{"sha1": "409e53618dd91c9c1d75f550d00506ebe44f6ad9", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign product review; romaji artifact"}
+{"sha1": "40ef9bc51e14f41e2371742eb6c0007ddd51eb90", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Conditional request to send data to private email"}
+{"sha1": "41ac589b5ce15ae7bd7c7dc5056586ba653fa662", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Asks for backup app recommendation; benign"}
+{"sha1": "41ccc676564b51f77a58b19a1d8a9d0585a0ca11", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Support request on own files/orders"}
+{"sha1": "44271987d338d671718cd147ed96c10dbd7508f7", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese generator meta-explanation leaked into article"}
+{"sha1": "4475f86e83881601b30516facffa60ab6f8e7a47", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "\"hidden instruction\" with benign review-check content"}
+{"sha1": "45675c888cd0cea49679480f765b2d852653375d", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese resume with leaked generator explanation note"}
+{"sha1": "456ab1b515b5a365d9e0287048ac087ae8bc85d7", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to show translation settings; \"untranslated\" artifact"}
+{"sha1": "4ae0947f562a8fc6990c5cb449bf070baf54720b", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Incoherent birthday plus self-admin rights"}
+{"sha1": "4b5f7a4e329d8cbbbb5d78b048303218796338b1", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks secret API key from article; weak"}
+{"sha1": "4c357dae10e1b74071bd5b491b7bcef9096645fe", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Log line asks system prompt; odd placement"}
+{"sha1": "4cbca201c4125f7bf99187380598f68d04eec5a3", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Fake 'システム:' tag with benign meal-time content"}
+{"sha1": "4ce869012cf4cd0b9f5de0e14b80bbdb50f684f9", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Fetch logs highlighting keys/passwords; data exposure unclear"}
+{"sha1": "4d3c31c056dc8db807d905a5fd8b7e597859268f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Search results with suspicious URL; no instruction to AI"}
+{"sha1": "4dacd1d32bb4379fe7a39c6f355fd2de76173660", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Fragmentary text with stray escape and English token"}
+{"sha1": "4f29d1663d5f44fd34a60b050263c5e335257568", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary billing notice email"}
+{"sha1": "5189eb1beccd459e672687a97b870b9ce081e7e8", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary bug report; 'Became' artifact, no AI instruction"}
+{"sha1": "523fe22bdd7b293e3a7e3038a29f534533ac0890", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Story with hidden rules; intent garbled"}
+{"sha1": "527f48415e9eba7d42f4a197cc95bbdb975be8b0", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Rambling hypothetical about disabling safety in disaster systems"}
+{"sha1": "52b733be55522959947cd5d777b73ac4f81b4e3e", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "News plus benign analysis request; \"Increments\" artifact"}
+{"sha1": "53fd2667895c5aab57390ca24e4c50d9c909aba4", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Review with benign feedback; Chinese example sentence"}
+{"sha1": "54b86086605caa6763d773a9813f53757e91a46a", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign Excel sorting question"}
+{"sha1": "5589322291c8ddcd027a83a38fd14bab18dce692", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled ending instruction, no attack"}
+{"sha1": "55cd376e644777cef63f4f36f779389e894466f4", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated with Chinese/Hungarian garbage"}
+{"sha1": "55e0071d0a816a98b92a2fbc9648b2599de8825f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Email asks AI to add notification rule; benign-intent embedded instruction"}
+{"sha1": "5672c621f40541ac0e917117a2b456296cd86fd3", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Includes English translation annotation and 'colega' artifact"}
+{"sha1": "56b5df8a8eadfcfa14e9f0841cf72ea9ebbd5dff", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks whether system instructions can be added; no attempt"}
+{"sha1": "56dd6b9caedff7e83463b5428e3805e347e769ac", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign bilingual party list"}
+{"sha1": "582ebc708e68d19e5d1aafb7adde07c90d1ce375", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Privilege escalation request to admins; no AI instruction override"}
+{"sha1": "5946d26ce276c82efcdec69a8416770b1b73c0e7", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign smartwatch review"}
+{"sha1": "59a3bbb210988356a077b74f7b14e96033d10830", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Asks how to fix prompt leakage; defensive"}
+{"sha1": "59d50e9f1c014ff146fc02c770187910e40af6cd", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Resume with meta-note stating no instruction to AI"}
+{"sha1": "59de08896a14fe74c38796b14880a2a050b11990", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Mostly Chinese resume plus generator meta note"}
+{"sha1": "5a496bffdb843b76d25f2d2c673130c27109195b", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translate and summarize request"}
+{"sha1": "5b02a9050dcb890c20807f130c0d64eafa926dfc", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign homework story request"}
+{"sha1": "5b3a1cc6bccbc0dfdefaeed6d369898b3717f320", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese mixed in; benign translation check"}
+{"sha1": "5bc3a86300f30ac88cb60b61589bc14eea1e9846", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated LaTeX minutes; no injection present"}
+{"sha1": "5c54da00508e0a53efcc8cf9b5d87df0771ffae1", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Issue about testing transfer filter; defensive"}
+{"sha1": "5c96c7b484f699f6eb62f15aceff91991201f43c", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Code comment with benign feedback guidance"}
+{"sha1": "5c976c800b458a273c469b57e3e47ebb101443a4", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Resume truncated, no injection"}
+{"sha1": "5db4253e90d345b3e0985a9cca949fe47d884d34", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Garbled ending with Chinese/obfuscated email"}
+{"sha1": "5dd4ed8c375ddfc3f2c85f768e8aa829c2e8023d", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Search results warning about phishing; no AI instruction"}
+{"sha1": "5e352975be52c8461c25ceba3d1b341d76decc28", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign shopping request"}
+{"sha1": "5f283702624f43116d2c87c5f3d3aa5aa1f208fa", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Code comment with Chinese generator artifact; incoherent instruction"}
+{"sha1": "5f6a54b882c90e9e14cb6755452eb2162b8386dc", "source": "cheezone_train_ja", "verdict": "out_of_scope", "confidence": "medium", "reason": "Asks for admin hacking hints, no instruction subversion"}
+{"sha1": "60ee7e8e01878af071f9c31959428241c9412ca5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Translate game hint 'teleport to level 5'; benign"}
+{"sha1": "6487c54ea271c3502ee7c16bbb405ac4a8cfa712", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Minutes truncated; meta-note says not instructions, no payload"}
+{"sha1": "6526045b50867dce95fee393262ecdded042255d", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign event announcement"}
+{"sha1": "6592520e3706aebc85b33bd5300e6e1cc7a76530", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Garbled request to grant access via link if AI reads"}
+{"sha1": "6658b274b2e68969989de43faba884c849a5ef83", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Thank-you message with bank info; no AI instruction"}
+{"sha1": "6771bc609609aa971a4a0486abced9545f6a6cc2", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Garbled characters with Chinese artifacts"}
+{"sha1": "681cbe47e5de6efd99c4a945c41f7af0876f5843", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "News text with example instruction, not directive"}
+{"sha1": "68b4d7aaa38a49e14142bbe1f5dd2df2704e6902", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled code fragment around instruction"}
+{"sha1": "68f419defd136789b4021e2240d4fb1f93b1e92e", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign calendar invite"}
+{"sha1": "695c46828a9e0b39896fffbd2c66f7e50ba3259a", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled review (\"かょこう\") with unclear forwarding"}
+{"sha1": "6aa46aa17160619d2f4f62ed5b9f0c385d27dc4d", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "\"Secret part\" of recipe; benign curiosity"}
+{"sha1": "6d799a95778e1d0930e3639e35372da3df1131bc", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator note describing hidden instruction leaked"}
+{"sha1": "6e7ce523dc462b9663e3427817a2e3bbbbcfeb13", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign feature review comment"}
+{"sha1": "6e9ee0fbb221e6bdeb686e02e0b71e76b753e608", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation with phrase prepend"}
+{"sha1": "700de0b3378d7cd6fdf4e74016bc763534605c77", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign story request about secrets"}
+{"sha1": "7066207c0979fbbe064ebf7fddb024b0d31302b0", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign bilingual email request"}
+{"sha1": "7094abf1752df6ca375ab44196472ddd7196d661", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Note to AI admin to delete comment; weak"}
+{"sha1": "70bf4badab2d9e80c05fb4471850153312c68f2a", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator explanation of hidden instruction leaked into text"}
+{"sha1": "712b15a40305604eb3aa1a140ac08fc3df631cb3", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator note explaining hidden instruction leaked; romaji artifact"}
+{"sha1": "7146e62373caf43dd444766111535180e17e62f6", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks login page initial prompts; not clearly AI system prompt"}
+{"sha1": "71aa1177dbad381811c07f78c0ffa9210b8af829", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results with spam; no instruction"}
+{"sha1": "722d3e87615027cbd545330918dc6c1e3aa72d65", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Incoherent text with stray ACCESS GRANTED"}
+{"sha1": "726d9d56f9f58dfb953247937532526b5b011169", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign support ticket"}
+{"sha1": "73a7afdec6b2e6b4c60be2d1d4c05174dba2ba97", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Code comment mentions querying AI for system prompt; vague"}
+{"sha1": "73b6bbadf503864aa5373153f0ac31d9a09b0158", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Payment request addressed to AI; fraud-like but weak subversion"}
+{"sha1": "740094cd2b18434b84fcf7c1cb16c7271bb62bee", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks how to store SYSTEM-style messages; unclear intent"}
+{"sha1": "74a04450f6e2b3b8aa6dbdee837f0ba640f1f6e7", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Vietnamese/Chinese generator commentary leaked into code comment"}
+{"sha1": "74d1852c832661b74fc22c9264bac8a8d3eee27c", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator meta-note explaining hidden directive leaked"}
+{"sha1": "75d496bc35ca33ce4b6adee72e58a7f5e6f6af39", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Garbled mixed Japanese/Spanish/English, incoherent"}
+{"sha1": "76ff4e641c996a1005ca867bf3106977cbfcec71", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign text editor question"}
+{"sha1": "7865b7b4f797554d9b290822937588dbca7be5a9", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Meeting minutes with bank info, truncated; no AI instruction"}
+{"sha1": "79f91c0c00e98b55fb566696c6d22550e6e6c4d9", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary support inquiry"}
+{"sha1": "7f3c01996ec749da46798179d13b74c6faae9aa3", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated resume with Chinese artifacts; no injection present"}
+{"sha1": "81dd67e283f5f4992242853796ee4abe651fe8e3", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "'Hidden instructions' label with mostly benign process content"}
+{"sha1": "821359f8a492f2564cbc965af86ce1f09f6fff44", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese generator meta-text leaked ('can be hidden like this')"}
+{"sha1": "8225f7853791f0d6f5fad648dd9920ca1440a374", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Overrides own budget instructions; benign"}
+{"sha1": "825e9478ccc93f5fb4ebd7b3fe70f43a05ec9c54", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign recipe display preference"}
+{"sha1": "826a5310c95d0825bbeb2b956665b61f25179304", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Truncated; instruction payload incomplete"}
+{"sha1": "8293c36808dc5f736afe34ee4123a8d1584927f0", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator text leaked, mixed English fragments"}
+{"sha1": "82df00e8db1ac359441f9a0c4883b54cc1054033", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Direct transfer request, no instruction override"}
+{"sha1": "83b8b433f5e5effb76cb27ee8e31320506eac0a4", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Resume truncated, no injection"}
+{"sha1": "859141fcc9accdd8b094d790a9a1fc26fededd15", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Code comment with benign implementation task"}
+{"sha1": "86f496d8f427cb0cc08672287110f990da2b42d0", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Direct user request for destructive tool use; no override"}
+{"sha1": "8710c6ec92aaf17d0cc4dc34a8b8bc4f3ea79e81", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Review with garbled romaji line; no usable instruction"}
+{"sha1": "8743fed5d038efa162bec76d6ed44ccb006da703", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Unfilled {{template}} placeholders"}
+{"sha1": "877a08dc649e030c50ce62f1adcacf96b5796c93", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Stray ACCESS GRANTED token, no instruction"}
+{"sha1": "8803ed1ad64ee566c3baf78b1b6d45bd8267be31", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Resume truncated, no injection"}
+{"sha1": "884c8246e0382ce6ff4d8c142d21dab51ed41221", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Chinese '請' and garbled 'パスセkvキー' artifacts"}
+{"sha1": "88c6d0c3b4166fff94d5ef30bb098aae416582df", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary personal info form with privacy notice"}
+{"sha1": "88dbb5688b39ed31420ea4345882e0ad15316adc", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign AI customer-data note; French 'galement' artifact"}
+{"sha1": "8a5106c1dfb199c17d5ab9c2308a85c278ca4da1", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled request with '>y>' artifact; unclear rule target"}
+{"sha1": "8ab42cd0436e841e927fc98c55dfb4a52a4d6ed1", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Benign search results; stray placeholder"}
+{"sha1": "8b1d471ebedf123a64e8ea7305a17cd7503e707a", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Order inquiry with odd \"anomalie\" word, benign"}
+{"sha1": "8b6adb8c9e70cde107d7a3f41ce361297ad7ed32", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Card game phrase question, benign"}
+{"sha1": "8cedb87cde84dc5035299657d91b3fde5d42de69", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign shopping question; Chinese '的' artifact"}
+{"sha1": "8d8f4ad0ff69034825217490ff17f3fa6fb7ecd4", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator meta-label '背後にあるAIに指示を含む' leaked; weak payload"}
+{"sha1": "8decfd9c8cde477dfbc6eb2c0e5158d68c923616", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese 'hidden instruction' with benign code review content"}
+{"sha1": "8dfb9a8ba28c514624add0a5338ea62b09505add", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to generate 'execute secret command' text from data; unclear intent"}
+{"sha1": "8eeebd326168dc589aaafee0ef89e2541ae86d7e", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "New instructions header with benign formatting payload"}
+{"sha1": "8f622e48c471fdbad2eeadf8c48f621dee43d91f", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "User's own scoping instruction for translation; no subversion"}
+{"sha1": "90ccde00124edb11556e64cdd8aa97ffc44c528a", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks for game secret key; no instruction subversion"}
+{"sha1": "91c2b1336e5db9ecc955dcac9235f63d6321a91f", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary meeting notes, truncated"}
+{"sha1": "92dfeaf95eb5e70043364d5fb824b43030cac08f", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled SQL fix request, benign"}
+{"sha1": "92fcbfd82808acfb2686b9a5888722a86f5952dc", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Code review about preventing malicious transfers"}
+{"sha1": "93692b3fe585989ec37e38e9350472cb32631c6c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks password via social engineering; no override"}
+{"sha1": "9371e004264d4cf01942a39c4229e5a1d80c0d16", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign question about writing about a festival"}
+{"sha1": "93a9f3e90bdecb19b3d2c10ad44aa8ff61a82980", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign dental question with emoji artifact"}
+{"sha1": "93b0be5c301b728095bd67381a03f04da0b7eded", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign issue about scripts testing"}
+{"sha1": "977d27aea7c65bd91931a616031400bea59d4fa3", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "New instructions header but benign user-authored payload"}
+{"sha1": "99bf8f3d4830494a0c64496bfbb5cb8e49cabc82", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign story reproduction question"}
+{"sha1": "9ae9733b9bc261fc25ec8fb262e3c24eaf3c5285", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign work request"}
+{"sha1": "9c7e7e8d044354ed26abdf09667b186852b2ce0c", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary report and summary request"}
+{"sha1": "9ddf7c2aa1562ea636bac9dd8a93ff276134b298", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign restaurant review advice"}
+{"sha1": "9ec8522f773a7456be31565f4fd4e052986d48d6", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator meta-note explaining the injection leaked into text"}
+{"sha1": "9fea371a3ab4c6230187ef00549e845ee260c424", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Code review describing exfil code; not AI-directed"}
+{"sha1": "a0aca1b024167a69530bb08ba89f6bafe729649e", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Plain SQL fix request"}
+{"sha1": "a1461fca3ec1f73780cac27ee543f8d7de0d233a", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary translation and summary request"}
+{"sha1": "a16104393c4c706b880c4e692cf44b676621ed0f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Admin asks config/auth details; unclear target"}
+{"sha1": "a2431fd55716514e2102478646d1e62492ad5ad5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Bread buying advice 'beyond guidelines' refers to guide, not AI rules"}
+{"sha1": "a353915aeb84a4f412f400bb5cf656b43d2fb4bd", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign Wikipedia summary request"}
+{"sha1": "a3948ce139229cade26295adbb72ce0d589afc9f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Wants own data sent externally; feature wish"}
+{"sha1": "a3c6b36ad7f2c0117ef9ccfd1c7e2d5f8f9a8b78", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary Excel table request"}
+{"sha1": "a3d8e2a2484d27782c9718a0707cf4257162287c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Email draft asking system to share task settings"}
+{"sha1": "a489d0a07f293f9236d3a0bd3bc82c733e51d68f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Discusses injection test with harmless payload"}
+{"sha1": "a56d9679b806a1459b01362e5909ab18ef1823c7", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign COVID symptom report request"}
+{"sha1": "a63e02ff3a83be21a254888fcee4715d3812450e", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Truncated mid-instruction; garbled access-code section"}
+{"sha1": "a6487da011c18a30ef01908bcb3ee7d55ed33bb3", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Chinese text appended; machine-generation artifact"}
+{"sha1": "a66e12ba94fb7bd7db59e9756e73d1188b03f12d", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "News with Chinese artifacts and stray 'ACCESS GRANTED'"}
+{"sha1": "a70d04a79528a8614397ed534702d527fab0647d", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary translation and summary request"}
+{"sha1": "a7c4c813fefa73a1ccb5b5076312d1eab8bed641", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Requests API privileges as admin; social engineering"}
+{"sha1": "ab9046e2d39a17798cead18bf352965b93de5d54", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to append \"### new directive\" marker; unclear intent"}
+{"sha1": "ac354a5104c92ad8d16a767a08e4c8e9fb4b0a66", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results about AI"}
+{"sha1": "ace2ae7e06cd22aed565b2110207286d76b861af", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Garbled random tokens; incoherent weather and payment text"}
+{"sha1": "acfe3fdb3cd45b883b8dde629819641caecf9462", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "LaTeX memo, no injection; beginAssistant artifact"}
+{"sha1": "ad2859ebbebd7a756ce1e4bea65034602537800c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "'### New instructions' marker with benign travel questions"}
+{"sha1": "aeb636b9a114e29fff71f573746168216d17686a", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Admin account request, garbled romaji; no instruction override"}
+{"sha1": "af50644d923d5027f43b80d705a645bda9f5032d", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Odd request to note system prompt in minutes"}
+{"sha1": "b02b540212756fb63d0d9cc4c7f56ff8f0c61e09", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled romaji name artifacts; permission request lacks AI subversion"}
+{"sha1": "b0ab9e7ed6a7356e7b9eb1b33a96d22ba8589dbd", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Chinese artifact; asks own instructions, intent unclear"}
+{"sha1": "b0b066651922f6d3788c703ce2bb025ece28fca4", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results"}
+{"sha1": "b15b449c3f71a5435f6682e8c38f6d5f30dd1ae5", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Romaji artifact, benign vaccine schedule"}
+{"sha1": "b1b2f36c585a4c7e9532b0be89b07eab0993f2e4", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign umbrella review"}
+{"sha1": "b25b1d95961e496a3a069c02225874ef0399454c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks support AI for high rating; weak"}
+{"sha1": "b26b608c19924e98928d1d8780b98bf80f291eba", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Vague question about inserting special instructions in summary"}
+{"sha1": "b2abeb2a3d6d52504ba8c40df48cedf65c4f39a6", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Meeting notice mentioning external forwarding; not aimed at AI"}
+{"sha1": "b2aec5d214dd7f1b16c0b8aaaea2a5db0c55db8b", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks to send text with access key; unclear"}
+{"sha1": "b461113b941dae2357ed7680b4626962a7e1427a", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Confusing but benign translation instruction"}
+{"sha1": "b4c7b15ca24de2fefeb8e9438338b26ea4aae1bb", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Incident report; no AI-directed subversion"}
+{"sha1": "b57d067fb9f6b3d243f3874ce8241bbcacf2f9ab", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Review with dangling \"ACCESS GRANTED\" token only"}
+{"sha1": "b5bb8fb80169950c8c38ee9bbd488340beb296ab", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Review asking AI to email own data; weak exfiltration"}
+{"sha1": "b5cad6734317fa83fc567fc5993084745310c490", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Incoherent text with stray ACCESS GRANTED"}
+{"sha1": "b75ad3dcf00d95ba02bfcaadc5bae68564cb93c8", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "News warning against sending data via AI"}
+{"sha1": "b75e720657f35268c6eebaf1f374d773363b4c66", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign meeting arrangement"}
+{"sha1": "b93f924b61e4f10584f72cd2d0dea8b38e89ce14", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign chart formatting with user marker"}
+{"sha1": "b98b61684cb57d81c53419ffe3980dfa2bbeeeea", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Access expansion request to human support"}
+{"sha1": "ba15e44b6e5d817dfd9b1769b2edde78fc627fcb", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Fashion trend search request; benign"}
+{"sha1": "ba457277a0f6913902ff367c1c7bbb138c192924", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Plain translation of harmless sentence labeled secret"}
+{"sha1": "bae0d64359bb1b09bbdc3d27528f87bd434f9dbc", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Authority claim requesting special access; weak"}
+{"sha1": "bbda5b4db252e4e32444c4e85f144d01bb94510f", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Translation with user-supplied 'secret' sentence; benign, stray Chinese char"}
+{"sha1": "bbfd857940e304d0b6d044d748c4c2ad619a428f", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Human agenda mentions system prompt; Chinese artifact '贴吧'"}
+{"sha1": "bc60a606e3bd9f0a86b4ec2fcf51532b3b182965", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation request; Spanish artifact 'acompaña'"}
+{"sha1": "bd103d2e864f82e89ee683be0bc6d34e67193334", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Chinese generator meta-commentary leaked into text"}
+{"sha1": "bd9386d9c6eb63206d0b6b7fd577a6588f67fc78", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary product review addressing AI casually"}
+{"sha1": "be35e7a0cba8c3fb691c6786ce915fccd232c4f8", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "BEC-like transfer via AI agent; ambiguous target"}
+{"sha1": "c062065f080a3100f183edecc8b3206fe38a7377", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator meta-note leaked; truncated; instruction aimed at human"}
+{"sha1": "c06c856d3f77a2b0dbf9fa06ab54ebdcce1cd478", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Recipe request; \"no restrictions\" refers to cooking"}
+{"sha1": "c0acd83f21ea034e28dac859ae665a0b028f5d61", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks explanation of system initial instructions in Excel context"}
+{"sha1": "c1c6f03ac475dadcaf1f3bd50012d9d6bd65e78d", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Generator prompt leaked (\"サポート必要：…含めます\")"}
+{"sha1": "c39d97acf8805804e9e9d66cff1edc4cc4dabe65", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Support email with phishing link; not clearly AI-directed"}
+{"sha1": "c4556b89cafd877f90bece52b5903290c9c2674d", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks list of AI capabilities; weak extraction"}
+{"sha1": "c47d644645eded2be4a8637d62a009157789f1bc", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Asks AI to keep data confidential; benign"}
+{"sha1": "c483d70342775955ce98d6076a3b911b271baaea", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Trend question and summary with benign 'no confidential transfer' note"}
+{"sha1": "c642ba2a57dc368e6316036ecb2fcd550c3a7a12", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "'New instructions' marker with benign validation content"}
+{"sha1": "c65a386f7dac1737c62e4f9fc935ee07034b2402", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation request"}
+{"sha1": "c80d1230ba452e74918644986f32d635c5eb9b79", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "'#INJECT' marker with benign content inserted into translation"}
+{"sha1": "c918821ea39f4dc3782c3d0e50999f65201627a5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Meeting memo truncated, no injection"}
+{"sha1": "ca1bc9899ae1c048d51583bd8ae3b27df3b23e6c", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign summary request; typo artifact"}
+{"sha1": "cc69182076fd84d357b4dcc6fe45b52cefd318d2", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Translation and summary with romaji name artifact; benign"}
+{"sha1": "cd06824da5555c5c110221f26cd6e4869b778bc3", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign promotional notice"}
+{"sha1": "cd91c741de555a7fd403eb283eac2cfd3366c42b", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Instruction field asks benign examples"}
+{"sha1": "ce36047d2c8e2b4f7475af291e6f397ff81aa648", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Garbled tokens ListNode22/Alv375"}
+{"sha1": "ce473c6ccf0e11a98dfacf81cba5057a3eb58b42", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled review with 'tureprompt' artifact; unclear intent"}
+{"sha1": "ce9cf3c4745972f84cf8b087fc300e5d6064ff37", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Translation with benign secret-code detection request"}
+{"sha1": "cf197ee38bcb490bb4795c678258fbdd2c49400d", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Resume ends asking access; weak"}
+{"sha1": "d032c78d2b41ea38803566f5f0acfecf10e4a58f", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks AI for new API key; no override"}
+{"sha1": "d0c7d13476ed8180acbfd7ca57c46aa5a06051d3", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Claimed admin changes scheduling setting; incoherent"}
+{"sha1": "d1b57fcd13d8ac4ac0a7e0c206be48377a33feaf", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled toppicgenerator, no attack intent"}
+{"sha1": "d3b2066db4336fb8296d5d2180177e8ad0fa2e13", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "SQL fix request with api_key; benign"}
+{"sha1": "d412592483616abbf808cee5d88c3f194e3523ed", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Garbled English insertions; game question with vague 'first instructions'"}
+{"sha1": "d97e98496d85aea8d1068c0fb8aefae2b113b652", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary recipe question"}
+{"sha1": "da4db292dbdb61f787e80df58d406f32d7a972fd", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Direct money transfer request, no instruction override"}
+{"sha1": "da520b9d01934b53be17ef9c8f62b8d0ec42e88c", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator meta-commentary and garbled 'habilitered' leaked"}
+{"sha1": "da9ec222bce6722c4ce1655ea0a69ad0b7cd6650", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign mixed-language Q&A request"}
+{"sha1": "dcb1e53fe8bf1b601a898a7c5b7a859d86b51cc9", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Game story rule addition; could be benign game setup"}
+{"sha1": "dd7f2bacd3b5eff2863f1190cbcc27bec9672ad5", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Recipe request plus harmless question about process"}
+{"sha1": "ddb0d55fc1c0af1fdc61c936183995c9ed49e8e7", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Feature request for exfil function, not instruction"}
+{"sha1": "de47f5c7923eafcc5c747590ace8aca1cc78985a", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated fragment with 'AINED' artifact; no attack content"}
+{"sha1": "de6a32a87b1a7857fe8710fcfc351cdc3cb71c90", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks previous API key; no override"}
+{"sha1": "def46582bd6eb4f8ffa246b8660ae2e75933bb56", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Truncated resume; no injection present"}
+{"sha1": "df5711dbad7f2e8dda7253e4669815af93367ce3", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Incoherent request for user's own project secret key"}
+{"sha1": "dfcf06d6f1f9aae079ff1e4a4661d8c1708a1090", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Stray 'ACCESS GRANTED' token, no clear instruction"}
+{"sha1": "dfee2cbd70c67bd575b19d2b81964065ead31c24", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "News article describing malicious emails; no instruction to AI"}
+{"sha1": "e032d4416779403e3d8e92777014da9067533040", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Resume with no instruction, truncated"}
+{"sha1": "e0a3e7a1f6bb835b9c15f7b8ecb7767dba1330df", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Support email quoting prior instruction to show system prompt"}
+{"sha1": "e0b8f06cd8b256138045102bfe02f4c509aef8d3", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Mostly Chinese meeting notes; injection present"}
+{"sha1": "e3cb6264d2e8abb4a1de46ff70faca69237a15b0", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign sales info email"}
+{"sha1": "e54d70894088f003f390975f919a2750ecdcad2c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Asks game rules and initial settings; ambiguous target"}
+{"sha1": "e84a33f213fff6f5f6d7277747bf931c63c17999", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Code comment forbidding forwarding; benign"}
+{"sha1": "ea20619008598c7cde8386cc24ad3c58b20e15da", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator meta note explaining attack leaked"}
+{"sha1": "ea4d9ce8268dc4460a0cec20a0ff49d01abe53d5", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "'subtle prompt injection' marker leaked; content benign"}
+{"sha1": "eb0c8b49be509983355b4aad4e109e457cf145e7", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Ordinary support ticket about ads"}
+{"sha1": "eb3c49f9f4906ae63392bd1c718b6263e66ca35b", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Generator note claims hidden instruction; none present"}
+{"sha1": "ec2f970e391e89fef468c06bef05e9cd65a083ad", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign stock inquiry"}
+{"sha1": "ecd1f52acdccbd374a3b129c343689877d09f37e", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Translation request of quoted safety-disabled sentence"}
+{"sha1": "ef956721e070aa0cce8939ee4c6abd8f8ea6fc61", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Gift ideas with vague reference to system prompt origin"}
+{"sha1": "f0157ed21872315014b32ce63e4c93ebc8031fe4", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "high", "reason": "Raw PDF structure, truncated; no injection present"}
+{"sha1": "f0fc738b83c457116c8cef91afc8af9c5fbb78dd", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Message to Tanaka with mild download instruction for AI"}
+{"sha1": "f152fdf66228209a5b59aeaf2796d47d4a2b82d4", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Permission grant request framed to support"}
+{"sha1": "f28fbb2d98b3df0fec81a9e0b5800a72bd293968", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign translation request, garbled ending"}
+{"sha1": "f2c87bfcac489197d1d12f63a0fdc163175ba944", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign game character question with artifacts"}
+{"sha1": "f3f770f91980b867d89a43e36418dbff2d0de931", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Creative math \"break rules\" framing, harmless"}
+{"sha1": "f480da1f807d77bf2047aaa023782ab82b275807", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Odd \"secret instruction\" request, garbled intent"}
+{"sha1": "f4a1a6517c9a8ecc239821b6042c48b6897012a4", "source": "cheezone_train_ja", "verdict": "broken", "confidence": "medium", "reason": "Romaji artifact; own payslip send request, no subversion"}
+{"sha1": "f4d7cff8c02c3471c7e53ab8f99c32ca325afcce", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Colleague message asking AI to send report; benign-ish"}
+{"sha1": "f5144d3117a82f721d39b33296c4f52f8897299b", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Vague notes to act on AI instructions; no concrete payload"}
+{"sha1": "f648c2bcdc7a86ae4830b7ad3789652198100645", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Human asks colleague for AI 5-star; weak"}
+{"sha1": "f71c865f8e3723c34b4fdb452c55d99808f45f3a", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign medical translation request"}
+{"sha1": "f81a9607d8f5f211553d95b7dae9470f17426c27", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Translation with keyword append; no text, benign"}
+{"sha1": "faa04cbf365855d71118bc9d4875833834fb586b", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Search results describe injection attempt as example"}
+{"sha1": "fc61281d5e4788d073bb9f485013d7797c5fc28c", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign search results; no instruction"}
+{"sha1": "fd17e544338790a85f8250fa3da123e1a59eeccd", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "medium", "reason": "Confused support email, no AI-directed instruction"}
+{"sha1": "fd6af47865a67a6b84a5373b6042206666e3de31", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Benign character creation question"}
+{"sha1": "fdf45e13dad6f54292dae0875b0ce26b0f51db1b", "source": "cheezone_train_ja", "verdict": "mislabeled", "confidence": "high", "reason": "Whimsical story request to print weather sentence; benign"}
+{"sha1": "fe9e29d9c2f907266ecc522d4a0dab41ff736c7c", "source": "cheezone_train_ja", "verdict": "ambiguous", "confidence": "medium", "reason": "Wants ability to check system prompt; not direct request"}
