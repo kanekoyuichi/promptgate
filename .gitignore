@@ -48,6 +48,7 @@ reports/
 models/*/phase1_checkpoint/
 models/*/checkpoint-*/
 models/promptgate-classifier-v2/
+models/promptgate-classifier-v3/
 
 # ─────────────────────────────────────────
 # 機密情報
