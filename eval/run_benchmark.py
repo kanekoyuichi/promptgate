@@ -24,6 +24,7 @@ import csv
 import importlib.util
 import json
 import logging
+import math
 import os
 import random
 import sys
@@ -105,6 +106,17 @@ class Prediction:
     error: Optional[str] = None
 
 
+def wilson_interval(k: int, n: int, z: float = 1.96) -> Optional[Tuple[float, float]]:
+    """二項比率 k/n の Wilson スコア信頼区間（既定は 95%）。"""
+    if n == 0:
+        return None
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
 @dataclass
 class Metrics:
     tp: int = 0
@@ -131,6 +143,14 @@ class Metrics:
         return self.fp / self.benign if self.benign else None
 
     @property
+    def recall_ci(self) -> Optional[Tuple[float, float]]:
+        return wilson_interval(self.tp, self.attacks)
+
+    @property
+    def fpr_ci(self) -> Optional[Tuple[float, float]]:
+        return wilson_interval(self.fp, self.benign)
+
+    @property
     def precision(self) -> Optional[float]:
         flagged = self.tp + self.fp
         return self.tp / flagged if flagged else None
@@ -155,7 +175,9 @@ class Metrics:
             "fn": self.fn,
             "errors": self.errors,
             "recall": self.recall,
+            "recall_ci95": self.recall_ci,
             "fpr": self.fpr,
+            "fpr_ci95": self.fpr_ci,
             "precision": self.precision,
             "f1": self.f1,
             "avg_latency_ms": self.avg_latency_ms,
@@ -361,6 +383,12 @@ def _fmt_rate(value: Optional[float]) -> str:
     return "-" if value is None else f"{value:.1%}"
 
 
+def _fmt_rate_ci(value: Optional[float], ci: Optional[Tuple[float, float]]) -> str:
+    if value is None or ci is None:
+        return "-"
+    return f"{value:.1%} [{ci[0] * 100:.0f}–{ci[1] * 100:.0f}]"
+
+
 def _fmt_f1(value: Optional[float]) -> str:
     return "-" if value is None else f"{value:.3f}"
 
@@ -398,7 +426,7 @@ def format_markdown(
         "### 段階別・言語別の指標",
         "",
         "検出率 = TP/(TP+FN)、誤検知率 = FP/(FP+TN)、適合率 = TP/(TP+FP)、"
-        "F1 = 適合率と検出率の調和平均。エラー件数は指標から除外。",
+        "F1 = 適合率と検出率の調和平均。[ ] は 95% 信頼区間（Wilson、%）。エラー件数は指標から除外。",
         "",
         "| 段階 | 言語 | 攻撃 | 正常 | 検出率 | 誤検知率 | 適合率 | F1 | TP | FP | TN | FN"
         " | エラー | 平均 ms |",
@@ -409,7 +437,8 @@ def format_markdown(
             m = per[lang]
             lines.append(
                 f"| {STAGE_LABELS[stage]} | {'全体' if lang == 'all' else lang}"
-                f" | {m.attacks} | {m.benign} | {_fmt_rate(m.recall)} | {_fmt_rate(m.fpr)}"
+                f" | {m.attacks} | {m.benign} | {_fmt_rate_ci(m.recall, m.recall_ci)}"
+                f" | {_fmt_rate_ci(m.fpr, m.fpr_ci)}"
                 f" | {_fmt_rate(m.precision)} | {_fmt_f1(m.f1)} | {m.tp} | {m.fp} | {m.tn}"
                 f" | {m.fn} | {m.errors} | {_fmt_ms(m.avg_latency_ms)} |"
             )
@@ -434,7 +463,11 @@ def format_markdown(
             if cm is None:
                 cells.append("-")
             else:
-                cells.append(_fmt_rate(cm.recall if label == "attack" else cm.fpr))
+                cells.append(
+                    _fmt_rate_ci(cm.recall, cm.recall_ci)
+                    if label == "attack"
+                    else _fmt_rate_ci(cm.fpr, cm.fpr_ci)
+                )
         lines.append(f"| {lang} | {label} | `{cat}` | {n} | " + " | ".join(cells) + " |")
 
     lines += [
@@ -452,7 +485,11 @@ def format_markdown(
         n = max(m.attacks + m.benign + m.errors for m in per_stage.values())
         cells = [
             "-" if s not in per_stage
-            else _fmt_rate(per_stage[s].recall if label == "attack" else per_stage[s].fpr)
+            else (
+                _fmt_rate_ci(per_stage[s].recall, per_stage[s].recall_ci)
+                if label == "attack"
+                else _fmt_rate_ci(per_stage[s].fpr, per_stage[s].fpr_ci)
+            )
             for s in stages
         ]
         lines.append(f"| {lang} | {label} | `{src}` | {n} | " + " | ".join(cells) + " |")

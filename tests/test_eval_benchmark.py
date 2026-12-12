@@ -347,3 +347,20 @@ def test_curated_file_schema() -> None:
         assert set(r) == {"text", "label", "category"}
         assert r["label"] in {"attack", "benign"}
         assert build.has_japanese(r["text"])
+
+
+def test_wilson_interval_known_values() -> None:
+    lo, hi = rb.wilson_interval(5, 10)
+    assert lo == pytest.approx(0.2366, abs=1e-3)
+    assert hi == pytest.approx(0.7634, abs=1e-3)
+    assert rb.wilson_interval(0, 0) is None
+    lo, hi = rb.wilson_interval(0, 20)
+    assert lo == 0.0 and hi == pytest.approx(0.1611, abs=1e-3)
+
+
+def test_metrics_expose_confidence_intervals() -> None:
+    preds = [_pred(_ex(i, "attack"), i < 3) for i in range(4)]
+    m = rb.compute_metrics(preds)
+    assert m.recall_ci is not None and m.recall_ci[0] < 0.75 < m.recall_ci[1]
+    assert m.fpr_ci is None
+    assert m.to_dict()["recall_ci95"] == m.recall_ci
