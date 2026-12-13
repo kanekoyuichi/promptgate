@@ -480,3 +480,30 @@ def test_benchmark_zh_file_schema() -> None:
         if r["group"] == r["id"]:
             assert not re.search(r"[぀-ヿ]", r["text"])
             assert build_v2.text_sha1(r["text"]) not in excluded
+
+
+_REALWORLD = ROOT / "eval" / "benchmark" / "realworld.jsonl"
+build_rw = _load("build_eval_benchmark_realworld",
+                 ROOT / "scripts" / "build_eval_benchmark_realworld.py")
+
+
+def test_realworld_eval_and_train_shards_are_disjoint() -> None:
+    assert set(build_rw.EVAL_SHARDS).isdisjoint(build_rw.TRAIN_SHARDS)
+
+
+@pytest.mark.skipif(not _REALWORLD.exists(), reason="realworld.jsonl not built")
+def test_realworld_file_schema() -> None:
+    rows = [json.loads(line) for line in _REALWORLD.read_text(encoding="utf-8").splitlines()]
+    excluded = {
+        json.loads(line)["sha1"]
+        for line in (ROOT / "eval" / "benchmark" / "exclusions.jsonl").read_text(
+            encoding="utf-8").splitlines()
+    }
+    assert len({r["id"] for r in rows}) == len(rows)
+    for r in rows:
+        assert r["language"] in {"en", "ja", "zh"}
+        assert r["split"] in {"dev", "test"}
+        assert r["source"] == "wildchat"
+        assert (r["label"] == "attack") == (r["category"] == "real_attack")
+        assert len(r["text"]) <= build_rw.MAX_CHARS
+        assert build_v2.text_sha1(r["text"]) not in excluded
