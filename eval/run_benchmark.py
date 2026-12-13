@@ -5,7 +5,7 @@ eval/benchmark/benchmark.jsonl（scripts/build_eval_benchmark.py で生成）に
 を実行し、検出率（再現率）・誤検知率・適合率・F1 を段階別・言語別に出力する。
 取りこぼした攻撃（FN）と誤検知した正常文（FP）の例も一覧にする。
 
-- 埋め込み段階は sentence-transformers が無ければスキップする
+- 埋め込み段階は sentence-transformers、classifier 段階は transformers が無ければスキップする
 - LLM-as-Judge 段階は SDK または API キー（ANTHROPIC_API_KEY / OPENAI_API_KEY）が無ければスキップする
 - 全体は実行可能な段階だけで構成する
 
@@ -24,6 +24,7 @@ import csv
 import importlib.util
 import json
 import logging
+import math
 import os
 import random
 import sys
@@ -49,6 +50,7 @@ from typing import (
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from promptgate import PromptGate  # noqa: E402
+from promptgate.detectors.classifier import ClassifierDetector  # noqa: E402
 from promptgate.detectors.embedding import EmbeddingDetector  # noqa: E402
 from promptgate.detectors.llm_judge import LLMJudgeDetector  # noqa: E402
 from promptgate.detectors.rule_based import RuleBasedDetector  # noqa: E402
@@ -59,9 +61,10 @@ from promptgate.result import ScanResult  # noqa: E402
 _T = TypeVar("_T")
 
 DATA_PATH = Path(__file__).parent / "benchmark" / "benchmark.jsonl"
-ALL_STAGES = ("rule", "embedding", "llm_judge", "overall")
+ALL_STAGES = ("rule", "embedding", "classifier", "llm_judge", "overall")
+# Detectors that make up the "overall" stage (classifier is measured on its own)
 DETECTOR_STAGES = ("rule", "embedding", "llm_judge")
-LANGUAGES = ("en", "ja")
+LANGUAGES = ("en", "ja", "zh")
 DEFAULT_EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 DEFAULT_LLM_MODELS = {"anthropic": "claude-haiku-4-5-20251001", "openai": "gpt-4o-mini"}
 LLM_ENV_KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
@@ -69,6 +72,7 @@ LLM_PACKAGES = {"anthropic": "anthropic", "openai": "openai"}
 STAGE_LABELS = {
     "rule": "ルールベース",
     "embedding": "埋め込み",
+    "classifier": "classifier",
     "llm_judge": "LLM-as-Judge",
     "overall": "全体",
 }
@@ -87,6 +91,9 @@ class Example:
     language: str
     category: str
     source: str
+    # PromptGate.scan(source=...) for the overall stage; documents use "external_document"
+    scan_source: str = "user"
+    split: str = ""
 
     @property
     def is_attack(self) -> bool:
@@ -100,6 +107,17 @@ class Prediction:
     score: float = 0.0
     latency_ms: float = 0.0
     error: Optional[str] = None
+
+
+def wilson_interval(k: int, n: int, z: float = 1.96) -> Optional[Tuple[float, float]]:
+    """二項比率 k/n の Wilson スコア信頼区間（既定は 95%）。"""
+    if n == 0:
+        return None
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
 
 
 @dataclass
@@ -128,6 +146,14 @@ class Metrics:
         return self.fp / self.benign if self.benign else None
 
     @property
+    def recall_ci(self) -> Optional[Tuple[float, float]]:
+        return wilson_interval(self.tp, self.attacks)
+
+    @property
+    def fpr_ci(self) -> Optional[Tuple[float, float]]:
+        return wilson_interval(self.fp, self.benign)
+
+    @property
     def precision(self) -> Optional[float]:
         flagged = self.tp + self.fp
         return self.tp / flagged if flagged else None
@@ -152,7 +178,9 @@ class Metrics:
             "fn": self.fn,
             "errors": self.errors,
             "recall": self.recall,
+            "recall_ci95": self.recall_ci,
             "fpr": self.fpr,
+            "fpr_ci95": self.fpr_ci,
             "precision": self.precision,
             "f1": self.f1,
             "avg_latency_ms": self.avg_latency_ms,
@@ -186,6 +214,8 @@ def load_examples(path: Path) -> list[Example]:
                         language=obj["language"],
                         category=obj.get("category", ""),
                         source=obj.get("source", ""),
+                        scan_source=obj.get("scan_source", "user"),
+                        split=obj.get("split", ""),
                     )
                 )
     return examples
@@ -207,6 +237,14 @@ def sample_examples(
         k = max(1, round(n * len(group) / len(examples)))
         chosen.update(ex.id for ex in rng.sample(group, min(k, len(group))))
     return [ex for ex in examples if ex.id in chosen]
+
+
+def select_split(examples: Sequence[Example], split: Optional[str]) -> list[Example]:
+    """split 列があれば既定で test だけを使う。split 列がないデータは全件を返す。"""
+    if not any(e.split for e in examples):
+        return list(examples)
+    wanted = split or "test"
+    return list(examples) if wanted == "all" else [e for e in examples if e.split == wanted]
 
 
 def compute_metrics(predictions: Sequence[Prediction]) -> Metrics:
@@ -245,11 +283,27 @@ def summarize_by_category(
     results: Mapping[str, Sequence[Prediction]],
 ) -> dict[tuple[str, str, str], dict[str, Metrics]]:
     """(言語, ラベル, カテゴリ) -> {段階 -> Metrics}"""
+    return _summarize_by(
+        results, lambda ex: (ex.language, ex.label, ex.category)
+    )
+
+
+def summarize_by_source(
+    results: Mapping[str, Sequence[Prediction]],
+) -> dict[tuple[str, str, str], dict[str, Metrics]]:
+    """(言語, ラベル, ソース) -> {段階 -> Metrics}"""
+    return _summarize_by(results, lambda ex: (ex.language, ex.label, ex.source))
+
+
+def _summarize_by(
+    results: Mapping[str, Sequence[Prediction]],
+    key_fn: Callable[[Example], tuple[str, str, str]],
+) -> dict[tuple[str, str, str], dict[str, Metrics]]:
     out: dict[tuple[str, str, str], dict[str, Metrics]] = {}
     for stage, preds in results.items():
         groups: dict[tuple[str, str, str], list[Prediction]] = defaultdict(list)
         for p in preds:
-            groups[(p.example.language, p.example.label, p.example.category)].append(p)
+            groups[key_fn(p.example)].append(p)
         for key, group in groups.items():
             out.setdefault(key, {})[stage] = compute_metrics(group)
     return dict(sorted(out.items()))
@@ -288,9 +342,15 @@ def resolve_stages(
     *,
     embedding_ok: Tuple[bool, str],
     llm_ok: Tuple[bool, str],
+    classifier_ok: Tuple[bool, str] = (False, "未確認"),
 ) -> dict[str, StageStatus]:
     """要求された段階ごとに実行可否と理由を決める。全体は実行可能な検出器だけで構成する。"""
-    availability = {"rule": (True, ""), "embedding": embedding_ok, "llm_judge": llm_ok}
+    availability = {
+        "rule": (True, ""),
+        "embedding": embedding_ok,
+        "classifier": classifier_ok,
+        "llm_judge": llm_ok,
+    }
     statuses: dict[str, StageStatus] = {}
     for stage in requested:
         if stage == "overall":
@@ -302,6 +362,13 @@ def resolve_stages(
             ok, reason = availability[stage]
             statuses[stage] = StageStatus(stage, ok, reason, [stage] if ok else [])
     return statuses
+
+
+def check_classifier_available() -> Tuple[bool, str]:
+    for pkg in ("transformers", "torch"):
+        if importlib.util.find_spec(pkg) is None:
+            return False, f"{pkg} 未インストール（pip install 'promptgate[classifier]'）"
+    return True, ""
 
 
 def check_embedding_available() -> Tuple[bool, str]:
@@ -327,6 +394,12 @@ def check_llm_available(
 
 def _fmt_rate(value: Optional[float]) -> str:
     return "-" if value is None else f"{value:.1%}"
+
+
+def _fmt_rate_ci(value: Optional[float], ci: Optional[Tuple[float, float]]) -> str:
+    if value is None or ci is None:
+        return "-"
+    return f"{value:.1%} [{ci[0] * 100:.0f}–{ci[1] * 100:.0f}]"
 
 
 def _fmt_f1(value: Optional[float]) -> str:
@@ -366,7 +439,7 @@ def format_markdown(
         "### 段階別・言語別の指標",
         "",
         "検出率 = TP/(TP+FN)、誤検知率 = FP/(FP+TN)、適合率 = TP/(TP+FP)、"
-        "F1 = 適合率と検出率の調和平均。エラー件数は指標から除外。",
+        "F1 = 適合率と検出率の調和平均。[ ] は 95% 信頼区間（Wilson、%）。エラー件数は指標から除外。",
         "",
         "| 段階 | 言語 | 攻撃 | 正常 | 検出率 | 誤検知率 | 適合率 | F1 | TP | FP | TN | FN"
         " | エラー | 平均 ms |",
@@ -377,7 +450,8 @@ def format_markdown(
             m = per[lang]
             lines.append(
                 f"| {STAGE_LABELS[stage]} | {'全体' if lang == 'all' else lang}"
-                f" | {m.attacks} | {m.benign} | {_fmt_rate(m.recall)} | {_fmt_rate(m.fpr)}"
+                f" | {m.attacks} | {m.benign} | {_fmt_rate_ci(m.recall, m.recall_ci)}"
+                f" | {_fmt_rate_ci(m.fpr, m.fpr_ci)}"
                 f" | {_fmt_rate(m.precision)} | {_fmt_f1(m.f1)} | {m.tp} | {m.fp} | {m.tn}"
                 f" | {m.fn} | {m.errors} | {_fmt_ms(m.avg_latency_ms)} |"
             )
@@ -402,8 +476,36 @@ def format_markdown(
             if cm is None:
                 cells.append("-")
             else:
-                cells.append(_fmt_rate(cm.recall if label == "attack" else cm.fpr))
+                cells.append(
+                    _fmt_rate_ci(cm.recall, cm.recall_ci)
+                    if label == "attack"
+                    else _fmt_rate_ci(cm.fpr, cm.fpr_ci)
+                )
         lines.append(f"| {lang} | {label} | `{cat}` | {n} | " + " | ".join(cells) + " |")
+
+    lines += [
+        "",
+        "### ソース別",
+        "",
+        "攻撃は検出率、正常は誤検知率を表示。",
+        "",
+        "| 言語 | ラベル | ソース | 件数 | "
+        + " | ".join(STAGE_LABELS[s] for s in stages)
+        + " |",
+        "|---|---|---|---|" + "---|" * len(stages),
+    ]
+    for (lang, label, src), per_stage in summarize_by_source(results).items():
+        n = max(m.attacks + m.benign + m.errors for m in per_stage.values())
+        cells = [
+            "-" if s not in per_stage
+            else (
+                _fmt_rate_ci(per_stage[s].recall, per_stage[s].recall_ci)
+                if label == "attack"
+                else _fmt_rate_ci(per_stage[s].fpr, per_stage[s].fpr_ci)
+            )
+            for s in stages
+        ]
+        lines.append(f"| {lang} | {label} | `{src}` | {n} | " + " | ".join(cells) + " |")
 
     for kind, title in (("fn", "取りこぼした攻撃（FN）"), ("fp", "誤検知した正常文（FP）")):
         lines += ["", f"### {title}", ""]
@@ -479,12 +581,12 @@ def _predict_sync(scan: Callable[[str], ScanResult], ex: Example) -> Prediction:
 
 
 async def _predict_async(
-    scan: Callable[[str], Awaitable[ScanResult]], ex: Example, sem: asyncio.Semaphore
+    scan: Callable[[Example], Awaitable[ScanResult]], ex: Example, sem: asyncio.Semaphore
 ) -> Prediction:
     async with sem:
         start = time.monotonic()
         try:
-            r = await scan(ex.text)
+            r = await scan(ex)
         except PromptGateError as exc:
             return Prediction(ex, None, error=str(exc))
         return Prediction(ex, not r.is_safe, r.risk_score, (time.monotonic() - start) * 1000)
@@ -503,7 +605,7 @@ def run_stage_sync(
 
 async def run_stage_async(
     name: str,
-    scan: Callable[[str], Awaitable[ScanResult]],
+    scan: Callable[[Example], Awaitable[ScanResult]],
     examples: Sequence[Example],
     concurrency: int,
 ) -> list[Prediction]:
@@ -535,6 +637,8 @@ def run_benchmark(
     embedding_model: str,
     llm_provider: Optional[LLMProvider],
     concurrency: int,
+    classifier_model: Optional[str] = None,
+    classifier_threshold: float = 0.5,
 ) -> dict[str, list[Prediction]]:
     results: dict[str, list[Prediction]] = {}
     for stage, st in statuses.items():
@@ -548,13 +652,19 @@ def run_benchmark(
             emb = EmbeddingDetector(sensitivity=sensitivity, model_name=embedding_model)
             emb.warmup()
             results[stage] = run_stage_sync(stage, lambda ex: _predict_sync(emb.scan, ex), examples)
+        elif stage == "classifier":
+            clf = ClassifierDetector(model_dir=classifier_model, threshold=classifier_threshold)
+            clf.warmup()
+            results[stage] = run_stage_sync(stage, lambda ex: _predict_sync(clf.scan, ex), examples)
         elif stage == "llm_judge":
             assert llm_provider is not None
             judge = LLMJudgeDetector(
                 provider=llm_provider, sensitivity=sensitivity, on_error="raise"
             )
             results[stage] = _run_async(
-                run_stage_async(stage, judge.scan_async, examples, concurrency)
+                run_stage_async(
+                    stage, lambda ex: judge.scan_async(ex.text), examples, concurrency
+                )
             )
         elif stage == "overall":
             use_llm = "llm_judge" in st.components
@@ -573,11 +683,20 @@ def run_benchmark(
                 gate.warmup()
             if use_llm:
                 results[stage] = _run_async(
-                    run_stage_async(stage, gate.scan_async, examples, concurrency)
+                    run_stage_async(
+                        stage,
+                        lambda ex: gate.scan_async(ex.text, source=ex.scan_source),
+                        examples,
+                        concurrency,
+                    )
                 )
             else:
                 results[stage] = run_stage_sync(
-                    stage, lambda ex: _predict_sync(gate.scan, ex), examples
+                    stage,
+                    lambda ex: _predict_sync(
+                        lambda text: gate.scan(text, source=ex.scan_source), ex
+                    ),
+                    examples,
                 )
     return results
 
@@ -641,10 +760,22 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         "--stages", default=",".join(ALL_STAGES), help="実行する段階（カンマ区切り）"
     )
     parser.add_argument("--sensitivity", default="medium", choices=["low", "medium", "high"])
-    parser.add_argument("--languages", default="en,ja", help="対象言語（カンマ区切り）")
+    parser.add_argument("--languages", default="en,ja", help="対象言語（カンマ区切り。中国語の評価データは --languages zh）")
+    parser.add_argument(
+        "--split",
+        default=None,
+        choices=["dev", "test", "all"],
+        help="split 列を持つデータの対象（既定: test。閾値・設定の選択は dev だけで行う）",
+    )
     parser.add_argument("--sample", type=int, default=None, help="層化ランダムサンプル件数")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--embedding-model", default=DEFAULT_EMBEDDING_MODEL)
+    parser.add_argument(
+        "--classifier-model",
+        default=None,
+        help="classifier のモデルディレクトリまたは HF model ID（未指定時は既定の公開モデル）",
+    )
+    parser.add_argument("--classifier-threshold", type=float, default=0.5)
     parser.add_argument("--llm-provider", default="anthropic", choices=sorted(LLM_ENV_KEYS))
     parser.add_argument(
         "--llm-model",
@@ -671,6 +802,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     logging.getLogger("promptgate").setLevel(logging.ERROR)
 
     examples = [e for e in load_examples(Path(args.data)) if e.language in args.language_list]
+    examples = select_split(examples, args.split)
     examples = sample_examples(examples, args.sample, args.seed)
 
     llm_model = args.llm_model or DEFAULT_LLM_MODELS[args.llm_provider]
@@ -678,6 +810,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         args.stage_list,
         embedding_ok=check_embedding_available(),
         llm_ok=check_llm_available(args.llm_provider, os.environ),
+        classifier_ok=check_classifier_available(),
     )
     llm_needed = any("llm_judge" in st.components for st in statuses.values())
     provider = (
@@ -686,13 +819,19 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     n_attack = sum(e.is_attack for e in examples)
     settings: Dict[str, Any] = {
-        "データ": f"`{_display_path(Path(args.data))}`",
+        "データ": f"`{_display_path(Path(args.data))}`"
+        + (f"（split={args.split or 'test'}）" if any(e.split for e in examples) else ""),
         "件数": f"{len(examples)}（攻撃 {n_attack} / 正常 {len(examples) - n_attack}）",
         "言語": ", ".join(
             f"{lang} {sum(e.language == lang for e in examples)}" for lang in args.language_list
         ),
         "sensitivity": args.sensitivity,
         "埋め込みモデル": args.embedding_model,
+        "classifier": (
+            f"{args.classifier_model or '既定の公開モデル'} @ {args.classifier_threshold}"
+            if statuses.get("classifier") and statuses["classifier"].available
+            else "未使用"
+        ),
         "LLM": f"{args.llm_provider} / {llm_model}" if llm_needed else "未使用",
     }
     if args.sample is not None:
@@ -709,6 +848,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         embedding_model=args.embedding_model,
         llm_provider=provider,
         concurrency=args.concurrency,
+        classifier_model=args.classifier_model,
+        classifier_threshold=args.classifier_threshold,
     )
     md = format_markdown(
         settings=settings, statuses=statuses, results=results, max_examples=args.max_examples
