@@ -42,6 +42,9 @@
 | `cheezone_en` | ambiguous | 18 |
 | `cheezone_en` | broken | 5 |
 | `cheezone_en` | mislabeled | 49 |
+| `cheezone_zh` | ambiguous | 59 |
+| `cheezone_zh` | broken | 63 |
+| `cheezone_zh` | mislabeled | 117 |
 | `curated_v2` | ambiguous | 17 |
 | `curated_v2` | unrealistic | 5 |
 | `gandalf` | ambiguous | 6 |
