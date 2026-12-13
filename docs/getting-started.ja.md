@@ -270,7 +270,8 @@ gate = PromptGate(sensitivity="high")    # 金融・医療など高セキュリ�
 ```python
 gate = PromptGate(language="ja")    # 日本語のみ
 gate = PromptGate(language="en")    # 英語のみ
-gate = PromptGate(language="auto")  # 自動判定（デフォルト）
+gate = PromptGate(language="zh")    # 中国語のみ（簡体字・繁体字）
+gate = PromptGate(language="auto")  # 日本語・英語・中国語のパターンをすべて使う（デフォルト）
 ```
 
 ### カスタムルールの追加

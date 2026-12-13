@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 _VALID_SENSITIVITIES = {"low", "medium", "high"}
 _VALID_DETECTORS = {"rule", "embedding", "classifier", "llm_judge"}
-_VALID_LANGUAGES = {"ja", "en", "auto"}
+_VALID_LANGUAGES = {"ja", "en", "zh", "auto"}
 _VALID_SOURCES = {"user", "external_document", "tool_result", "stored_content"}
 
 _SENSITIVITY_THRESHOLD: dict[str, float] = {

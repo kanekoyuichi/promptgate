@@ -222,7 +222,7 @@ print(f"{len(blocked)} attack(s) detected")
 gate = PromptGate(
     sensitivity="high",              # "low" / "medium" / "high"
     detectors=["rule", "embedding"], # Scanner pipeline (see below)
-    language="en",                   # "ja" / "en" / "auto"
+    language="en",                   # "ja" / "en" / "zh" / "auto"
     log_all=True,                    # Log all scan results, including safe ones
 )
 ```
