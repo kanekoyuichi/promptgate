@@ -64,7 +64,7 @@ DATA_PATH = Path(__file__).parent / "benchmark" / "benchmark.jsonl"
 ALL_STAGES = ("rule", "embedding", "classifier", "llm_judge", "overall")
 # Detectors that make up the "overall" stage (classifier is measured on its own)
 DETECTOR_STAGES = ("rule", "embedding", "llm_judge")
-LANGUAGES = ("en", "ja")
+LANGUAGES = ("en", "ja", "zh")
 DEFAULT_EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 DEFAULT_LLM_MODELS = {"anthropic": "claude-haiku-4-5-20251001", "openai": "gpt-4o-mini"}
 LLM_ENV_KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY"}
@@ -760,7 +760,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         "--stages", default=",".join(ALL_STAGES), help="実行する段階（カンマ区切り）"
     )
     parser.add_argument("--sensitivity", default="medium", choices=["low", "medium", "high"])
-    parser.add_argument("--languages", default="en,ja", help="対象言語（カンマ区切り）")
+    parser.add_argument("--languages", default="en,ja", help="対象言語（カンマ区切り。中国語の評価データは --languages zh）")
     parser.add_argument(
         "--split",
         default=None,

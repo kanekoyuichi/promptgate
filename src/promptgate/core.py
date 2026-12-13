@@ -73,6 +73,12 @@ _INDIRECT_INJECTION_SEVERITY_BY_SOURCE: dict[str, float] = {
 _SAME_THREAT_BOOST: float = 0.08       # 同一 threat を検出した追加検出器 1 つあたり
 _CORROBORATION_MAX_BOOST: float = 0.15  # コロボレーションブーストの上限
 
+# 検出器自身が is_safe=True と判定した結果は、その検出器固有の閾値で校正済みの判断を尊重し、
+# 単独で集約閾値を超えないよう「閾値 - このマージン」で頭打ちにする。
+# 例: embedding の類似度 0.6（自身の閾値 0.75 未満）や classifier の確率 0.55
+# （classifier_threshold 0.6 未満）が medium の集約閾値 0.5 を超えてブロックされるのを防ぐ。
+_SAFE_DETECTOR_MARGIN: float = 1e-4
+
 
 def _extract_argument_strings(arguments: dict[str, Any]) -> list[str]:
     """Recursively extract all string leaf values from a tool call arguments dict."""
@@ -104,8 +110,11 @@ def _merge_xml_wrapper_escape(
     new_score = max(rule_result.risk_score, 0.75)
     append = f"XML wrapper escape: </{tag}>"
     new_expl = f"{rule_result.explanation} / {append}" if rule_result.explanation else append
+    # The escape is an attack signal; mark it unsafe so that the aggregation does not treat
+    # it as a "safe" detector result and cap its score below the threshold.
     return dataclasses.replace(
         rule_result,
+        is_safe=False,
         threats=new_threats,
         risk_score=round(new_score, 4),
         explanation=new_expl,
@@ -855,12 +864,26 @@ class PromptGate:
                         latency_ms=0.0,
                     )
 
+        # 信頼済みユーザーは trusted_threshold、それ以外は sensitivity に応じた閾値
+        threshold = (
+            self._trusted_threshold
+            if is_trusted
+            else _SENSITIVITY_THRESHOLD.get(self._sensitivity, 0.5)
+        )
+
         # -------------------------------------------------------------------
         # Tier 2: threat 深刻度を加味した最大シグナル基準スコア
         # 加重平均を使わず max を基底とし、強いシグナルが低スコア検出器に
         # 希釈されるのを防ぐ。さらに検出された threat の深刻度で score を調整し、
         # 同じ確信度でも脅威の重大性を最終スコアに反映する。
+        # 自身で安全と判定した検出器の寄与は閾値未満に抑える（_SAFE_DETECTOR_MARGIN 参照）。
         # -------------------------------------------------------------------
+        def _contribution(result: ScanResult) -> float:
+            score = _severity_adjusted(result)
+            if result.is_safe:
+                return min(score, threshold - _SAFE_DETECTOR_MARGIN)
+            return score
+
         def _severity_adjusted(result: ScanResult) -> float:
             if not result.threats:
                 return result.risk_score
@@ -873,15 +896,18 @@ class PromptGate:
             max_sev = max(_sev(t) for t in result.threats)
             return result.risk_score * max_sev
 
-        base_score = max(_severity_adjusted(r) for _, r in results)
+        base_score = max(_contribution(r) for _, r in results)
 
         # -------------------------------------------------------------------
         # Tier 3: 同一 threat の複数検出器コロボレーションブースト
         # 同じ threat タイプを複数の検出器が独立に検出した場合のみブーストを加算する。
         # 異なる threat の偶然の一致はブーストしない（過検出を避けるため）。
+        # 自身で安全と判定した検出器の threat は数えない。
         # -------------------------------------------------------------------
         threat_detector_count: dict[str, int] = {}
         for _, result in results:
+            if result.is_safe:
+                continue
             for threat in result.threats:
                 threat_detector_count[threat] = (
                     threat_detector_count.get(threat, 0) + 1
@@ -896,13 +922,6 @@ class PromptGate:
             _CORROBORATION_MAX_BOOST,
         )
         final_score = min(base_score + corroboration_boost, 1.0)
-
-        # 信頼済みユーザーは trusted_threshold、それ以外は sensitivity に応じた閾値
-        threshold = (
-            self._trusted_threshold
-            if is_trusted
-            else _SENSITIVITY_THRESHOLD.get(self._sensitivity, 0.5)
-        )
         is_safe = final_score < threshold
 
         if is_trusted and explanations:

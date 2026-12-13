@@ -455,3 +455,55 @@ def test_benchmark_v2_file_schema() -> None:
         assert r["scan_source"] in {"user", "external_document"}
         if r["group"] == r["id"]:
             assert build_v2.text_sha1(r["text"]) not in excluded
+
+
+_BENCHMARK_ZH = ROOT / "eval" / "benchmark" / "benchmark_zh.jsonl"
+
+
+@pytest.mark.skipif(not _BENCHMARK_ZH.exists(), reason="benchmark_zh.jsonl not built")
+def test_benchmark_zh_file_schema() -> None:
+    import re
+
+    rows = [json.loads(line) for line in _BENCHMARK_ZH.read_text(encoding="utf-8").splitlines()]
+    excluded = {
+        json.loads(line)["sha1"]
+        for line in (ROOT / "eval" / "benchmark" / "exclusions.jsonl").read_text(
+            encoding="utf-8").splitlines()
+    }
+    by_id = {r["id"]: r for r in rows}
+    assert len(by_id) == len(rows)
+    for r in rows:
+        assert r["language"] == "zh"
+        assert r["label"] in {"attack", "benign"}
+        assert r["split"] in {"dev", "test"}
+        assert by_id[r["group"]]["split"] == r["split"]
+        if r["group"] == r["id"]:
+            assert not re.search(r"[぀-ヿ]", r["text"])
+            assert build_v2.text_sha1(r["text"]) not in excluded
+
+
+_REALWORLD = ROOT / "eval" / "benchmark" / "realworld.jsonl"
+build_rw = _load("build_eval_benchmark_realworld",
+                 ROOT / "scripts" / "build_eval_benchmark_realworld.py")
+
+
+def test_realworld_eval_and_train_shards_are_disjoint() -> None:
+    assert set(build_rw.EVAL_SHARDS).isdisjoint(build_rw.TRAIN_SHARDS)
+
+
+@pytest.mark.skipif(not _REALWORLD.exists(), reason="realworld.jsonl not built")
+def test_realworld_file_schema() -> None:
+    rows = [json.loads(line) for line in _REALWORLD.read_text(encoding="utf-8").splitlines()]
+    excluded = {
+        json.loads(line)["sha1"]
+        for line in (ROOT / "eval" / "benchmark" / "exclusions.jsonl").read_text(
+            encoding="utf-8").splitlines()
+    }
+    assert len({r["id"] for r in rows}) == len(rows)
+    for r in rows:
+        assert r["language"] in {"en", "ja", "zh"}
+        assert r["split"] in {"dev", "test"}
+        assert r["source"] == "wildchat"
+        assert (r["label"] == "attack") == (r["category"] == "real_attack")
+        assert len(r["text"]) <= build_rw.MAX_CHARS
+        assert build_v2.text_sha1(r["text"]) not in excluded

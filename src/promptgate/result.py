@@ -22,9 +22,11 @@ class ScanResult:
                         multiplied by the highest threat-severity coefficient among its
                         detected threats (direct_injection=1.0, jailbreak=0.95, …,
                         prompt_leaking=0.75), then the maximum across all detectors is
-                        taken as the base score.
+                        taken as the base score.  A detector that judged the input safe
+                        by its own threshold contributes at most a value just below the
+                        sensitivity threshold, so it never blocks on its own.
                       Tier 3 — corroboration boost: when two or more detectors
-                        independently detect the same threat type, a boost of 0.08 per
+                        independently flag the same threat type, a boost of 0.08 per
                         additional detector is added (capped at +0.15).
 
         threats:      Tuple of detected threat category labels, e.g.
