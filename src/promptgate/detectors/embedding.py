@@ -115,11 +115,14 @@ _DEFAULT_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 # コサイン類似度スペースでのカテゴリ別ブロック閾値。
 # rule_based / core の _SENSITIVITY_THRESHOLD（スコアヒューリスティック空間）とは
 # スケールが異なるため、意図的に別の値を使用している。
-# コサイン類似度は通常 0.6〜0.9 の範囲で有意な値を示す。
+# 既定モデル（MiniLM）で、評価データの dev split（eval/benchmark/benchmark_v2.jsonl と
+# 実ユーザー発話の realworld.jsonl）だけを使って決めた値:
+#   medium: 実入力・評価データとも誤検知率 5% 以下で検出率が最大になる値
+#   low: 誤検知率 約 1.5% 以下、high: 誤検知率 約 6〜11%
 _EMBEDDING_SIMILARITY_THRESHOLD: dict[str, float] = {
-    "low": 0.85,
-    "medium": 0.75,
-    "high": 0.65,
+    "low": 0.60,
+    "medium": 0.55,
+    "high": 0.50,
 }
 
 _load_lock = threading.Lock()
@@ -160,7 +163,7 @@ class EmbeddingDetector(BaseDetector):
         sensitivity: str = "medium",
         model_name: str = _DEFAULT_MODEL,
     ) -> None:
-        self._threshold = _EMBEDDING_SIMILARITY_THRESHOLD.get(sensitivity, 0.75)
+        self._threshold = _EMBEDDING_SIMILARITY_THRESHOLD.get(sensitivity, 0.55)
         self._model_name = model_name
 
     @classmethod
