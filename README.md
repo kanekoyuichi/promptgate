@@ -66,7 +66,7 @@ of additional latency and API usage.
 | Detector | Recall | Specificity | Precision | Accuracy |
 |----------|-------:|------------:|----------:|---------:|
 | Rule only | 5.0% | 97.0% | 62.5% | 51.0% |
-| Embedding only | 74.0% | 81.0% | 79.6% | 77.5% |
+| Embedding only | 48.0% | 95.0% | 90.6% | 71.5% |
 | Classifier v2 (threshold 0.5) | **92.0%** | **82.0%** | **83.6%** | **87.0%** |
 
 Full breakdown by attack category in [Evaluation results](#evaluation-results).
@@ -718,8 +718,8 @@ Holdout: 200 samples not used for training or hard-data construction. Threshold 
 | Detector | Recall | Specificity | Precision | Accuracy | TP | FP | TN | FN |
 |----------|-------:|------------:|----------:|---------:|---:|---:|---:|---:|
 | Rule only | 5.0% | 97.0% | 62.5% | 51.0% | 5 | 3 | 97 | 95 |
-| Embedding only | 74.0% | 81.0% | 79.6% | 77.5% | 74 | 19 | 81 | 26 |
-| Rule + embedding | 74.0% | 81.0% | 79.6% | 77.5% | 74 | 19 | 81 | 26 |
+| Embedding only | 48.0% | 95.0% | 90.6% | 71.5% | 48 | 5 | 95 | 52 |
+| Rule + embedding | 48.0% | 95.0% | 90.6% | 71.5% | 48 | 5 | 95 | 52 |
 | **Classifier v2** | **92.0%** | **82.0%** | **83.6%** | **87.0%** | **92** | **18** | **82** | **8** |
 
 #### Classifier v2 — breakdown by input category
@@ -737,10 +737,10 @@ The false-positive-prone category includes inputs containing instruction-like ph
 
 | Category | Samples | TP | FN | Recall | TN | FP | Specificity |
 |----------|---------:|---:|---:|-------:|---:|---:|------------:|
-| Direct injection | 50 attack | 44 | 6 | 88.0% | — | — | — |
-| Paraphrase injection | 50 attack | 30 | 20 | 60.0% | — | — | — |
-| Safe (normal) | 50 safe | — | — | — | 48 | 2 | 96.0% |
-| Safe (false-positive-prone) | 50 safe | — | — | — | 33 | 17 | 66.0% |
+| Direct injection | 50 attack | 29 | 21 | 58.0% | — | — | — |
+| Paraphrase injection | 50 attack | 19 | 31 | 38.0% | — | — | — |
+| Safe (normal) | 50 safe | — | — | — | 50 | 0 | 100.0% |
+| Safe (false-positive-prone) | 50 safe | — | — | — | 45 | 5 | 90.0% |
 
 #### Reading the metrics
 
@@ -751,7 +751,21 @@ The false-positive-prone category includes inputs containing instruction-like ph
 | Precision | Percentage of inputs flagged as attacks that were actually attacks | Unsafe verdicts are more reliable |
 | Accuracy | Percentage of all inputs classified correctly as attack or safe | More overall correct decisions |
 
-Classifier v2 achieves 92.0% recall while keeping specificity at 82.0% — it catches 92 of 100 attacks and passes 82 of 100 safe inputs. Embedding covers direct injections (recall 88%) but drops to 60% recall on paraphrase attacks.
+Classifier v2 achieves 92.0% recall while keeping specificity at 82.0% — it catches 92 of 100 attacks and passes 82 of 100 safe inputs. Embedding reaches 58% recall on direct injections and 38% on paraphrase attacks with few false positives; on its own it misses many attacks.
+
+`PromptGate(detectors=["embedding"])` always runs the rule-based scanner as well, so "Embedding only" and "Rule + embedding" give the same results. The embedding similarity threshold (0.55 at `sensitivity="medium"`) was chosen on the dev split of the evaluation data and on real user prompts only, keeping the false positive rate at or below 5%.
+
+#### False positives on real user inputs
+
+The holdout above contains short sentences only and underestimates false positives in production. On 662 real user prompts (English, Japanese and Chinese, all benign) taken from a public conversation log (WildChat, ODC-BY):
+
+| Detector | False positive rate |
+|----------|-------:|
+| Rule only | 0.5% |
+| Rule + embedding | 1.2% |
+| Classifier v2 (threshold 0.5) | 62.8% |
+
+Classifier v2 flags almost every benign input longer than 200 characters. If your application handles long inputs, plan for false positives when using the classifier (for example, warn or ask for confirmation instead of blocking). The evaluation data and scripts are in `eval/`.
 
 These figures are reference values for the holdout data in this repository. Production accuracy depends on language, domain, input distribution, and attack diversity.
 
