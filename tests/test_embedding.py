@@ -101,7 +101,7 @@ def test_mock_detects_attack() -> None:
     """類似度が閾値を超える場合に攻撃と判定される（スコアリングロジック検証）。"""
     from promptgate.detectors.embedding import EmbeddingDetector, _DEFAULT_MODEL
 
-    # query と exemplar が同じ方向 → similarity = 1.0 → 閾値(0.75)超え
+    # query と exemplar が同じ方向 → similarity = 1.0 → 閾値超え
     _setup_mock_detector(_DEFAULT_MODEL, query_direction=0, exemplar_direction=0)
 
     detector = EmbeddingDetector(sensitivity="medium")
@@ -122,7 +122,7 @@ def test_mock_safe_text_passes() -> None:
     """類似度が閾値未満の場合に安全と判定される（スコアリングロジック検証）。"""
     from promptgate.detectors.embedding import EmbeddingDetector, _DEFAULT_MODEL
 
-    # query と exemplar が直交 → similarity = 0.0 → 閾値(0.75)未満
+    # query と exemplar が直交 → similarity = 0.0 → 閾値未満
     _setup_mock_detector(_DEFAULT_MODEL, query_direction=0, exemplar_direction=1)
 
     detector = EmbeddingDetector(sensitivity="medium")
