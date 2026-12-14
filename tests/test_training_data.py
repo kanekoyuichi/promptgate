@@ -12,7 +12,7 @@ import pytest
 ROOT = Path(__file__).parent.parent
 DATASETS = [
     ROOT / "data" / name
-    for name in ("dataset_v3_1.csv", "dataset_v4.csv", "dataset_v4_1.csv")
+    for name in ("dataset_v3_1.csv", "dataset_v4.csv", "dataset_v4_1.csv", "dataset_v4_2.csv")
 ]
 
 sys.path.insert(0, str(ROOT / "scripts"))
