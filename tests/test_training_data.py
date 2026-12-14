@@ -10,7 +10,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).parent.parent
-DATASETS = [ROOT / "data" / "dataset_v3_1.csv", ROOT / "data" / "dataset_v4.csv"]
+DATASETS = [
+    ROOT / "data" / name
+    for name in ("dataset_v3_1.csv", "dataset_v4.csv", "dataset_v4_1.csv")
+]
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_eval_benchmark import norm_key  # noqa: E402

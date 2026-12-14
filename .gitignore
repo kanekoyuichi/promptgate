@@ -51,6 +51,7 @@ models/promptgate-classifier-v2/
 models/promptgate-classifier-v3/
 models/promptgate-classifier-v3_1-*/
 models/promptgate-classifier-v4/
+models/promptgate-classifier-v4_*/
 
 # ─────────────────────────────────────────
 # 機密情報
