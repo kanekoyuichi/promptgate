@@ -136,7 +136,7 @@ class PromptGate:
         immediate_block_threats: Optional[set[str]] = None,
         immediate_block_score: float = 0.85,
         classifier_model_dir: Optional[str] = None,
-        classifier_max_length: int = 256,
+        classifier_max_length: int = 512,
         classifier_threshold: Optional[float] = None,
         llm_api_key: Optional[str] = None,
         llm_model: Optional[str] = None,
@@ -170,7 +170,8 @@ class PromptGate:
             classifier_model_dir: classifier モデルのディレクトリまたは
                 Hugging Face model ID。None の場合は PromptGate の既定モデルを使用する。
             classifier_max_length: classifier の tokenizer に渡す max_length。
-                デフォルトは 256。モデルがより長いシーケンスを必要とする場合に増やす。
+                デフォルトは 512（モデルが扱える最大長）。短くすると長文の処理が速くなるが、
+                末尾の攻撃を見逃しやすくなる。
             classifier_threshold: classifier の unsafe 判定閾値。
                 None の場合は sensitivity に応じた閾値を使用する。
             llm_provider: LLMProvider インスタンス。指定した場合 llm_api_key / llm_model
