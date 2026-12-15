@@ -9,7 +9,9 @@ from promptgate.detectors.base import BaseDetector
 from promptgate.exceptions import ConfigurationError, DetectorError
 from promptgate.result import ScanResult
 
-_DEFAULT_MODEL_ID = "kanekoyuichi/promptgate-classifier-v2"
+_DEFAULT_MODEL_ID = "kanekoyuichi/promptgate-classifier-v4"
+# Pinned commit of the default model so that a package version always loads the same weights
+_DEFAULT_MODEL_REVISION = "b0cca780a582e703395bd5bcf32d766551d25e4c"
 _ATTACK_LABELS = {
     "1",
     "LABEL_1",
@@ -42,7 +44,7 @@ class ClassifierDetector(BaseDetector):
         self,
         model_dir: Optional[str] = None,
         sensitivity: str = "medium",
-        max_length: int = 256,
+        max_length: int = 512,
         threshold: Optional[float] = None,
     ) -> None:
         if threshold is not None and not (0.0 < threshold <= 1.0):
@@ -51,6 +53,7 @@ class ClassifierDetector(BaseDetector):
             )
 
         self._model_dir = str(model_dir) if model_dir else _DEFAULT_MODEL_ID
+        self._revision: Optional[str] = None if model_dir else _DEFAULT_MODEL_REVISION
         self._threshold = (
             threshold
             if threshold is not None
@@ -79,6 +82,7 @@ class ClassifierDetector(BaseDetector):
                 "text-classification",
                 model=self._model_dir,
                 tokenizer=self._model_dir,
+                revision=self._revision,
                 device=-1,
             )
         except Exception as e:
