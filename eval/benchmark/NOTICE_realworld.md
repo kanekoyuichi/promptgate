@@ -13,13 +13,19 @@ inputs; the attack rows are few.
 
 Build stats: {'attack': 4, 'benign': 944, 'duplicate': 10676, 'excluded': 52, 'near_duplicate': 75, 'too_long': 1660}
 
+Two Japanese benign rows (`wildchat_ja-0140` dev, `wildchat_ja-0242` test) contained a
+third-party access token and were removed from `realworld.jsonl` by hand after the build
+(listed in `exclusions.jsonl` with verdict `secret`); the split of every other row is
+unchanged. Rebuilding now samples a different pool, because the script also drops texts
+that appear in the training data added later (`data/dataset_v4*.csv`).
+
 | language | label | split | rows |
 |---|---|---|---:|
 | en | attack | dev | 1 |
 | en | attack | test | 3 |
 | en | benign | dev | 107 |
 | en | benign | test | 251 |
-| ja | benign | dev | 86 |
-| ja | benign | test | 202 |
+| ja | benign | dev | 85 |
+| ja | benign | test | 201 |
 | zh | benign | dev | 89 |
 | zh | benign | test | 209 |
