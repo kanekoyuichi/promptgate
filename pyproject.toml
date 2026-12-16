@@ -18,7 +18,7 @@ classifier = ["transformers", "torch", "safetensors"]
 train = ["datasets", "pandas", "scikit-learn", "transformers", "torch", "safetensors"]
 llm = ["anthropic"]
 llm-openai = ["openai"]
-dev = ["pytest", "pytest-cov", "pytest-asyncio", "mypy", "ruff"]
+dev = ["pytest", "pytest-cov", "pytest-asyncio", "mypy", "ruff", "keygate>=0.6.3; python_version >= \"3.11\""]
 all = [
     "sentence-transformers",
     "datasets",
