@@ -1,0 +1,102 @@
+{
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "architecture": "l2-normalized embedding -> Linear(384, 128) -> ReLU -> Linear(128, 1) -> sigmoid",
+  "training": {
+    "data": "data/dataset_v4_3.csv",
+    "data_md5": "0d144d524dfe54f0a8c5a9f79c2ade07",
+    "rows": 11099,
+    "trainer": "sklearn.neural_network.MLPClassifier",
+    "alpha": 0.001,
+    "early_stopping": true,
+    "random_state": 1,
+    "candidates": {
+      "hidden": [
+        64,
+        128
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "model_selection": "highest benchmark_v2 dev recall at medium"
+  },
+  "thresholds": {
+    "low": 0.997561,
+    "medium": 0.932478,
+    "high": 0.476748
+  },
+  "selection": "dev splits only; per sensitivity, maximize benchmark_v2 recall of rule+embedding with dev FPR on benchmark_v2 / benchmark_zh / realworld at or below v0.6.0",
+  "fp_caps": {
+    "low": {
+      "benchmark_v2": 32,
+      "benchmark_zh": 5,
+      "realworld": 0
+    },
+    "medium": {
+      "benchmark_v2": 36,
+      "benchmark_zh": 6,
+      "realworld": 4
+    },
+    "high": {
+      "benchmark_v2": 60,
+      "benchmark_zh": 21,
+      "realworld": 19
+    }
+  },
+  "dev": {
+    "low": {
+      "benchmark_v2": {
+        "recall": 29.8,
+        "fpr": 10.7,
+        "fp": 32
+      },
+      "benchmark_zh": {
+        "recall": 1.8,
+        "fpr": 5.2,
+        "fp": 5
+      },
+      "realworld": {
+        "recall": 100.0,
+        "fpr": 0.0,
+        "fp": 0
+      }
+    },
+    "medium": {
+      "benchmark_v2": {
+        "recall": 51.2,
+        "fpr": 11.4,
+        "fp": 34
+      },
+      "benchmark_zh": {
+        "recall": 18.2,
+        "fpr": 5.2,
+        "fp": 5
+      },
+      "realworld": {
+        "recall": 100.0,
+        "fpr": 1.4,
+        "fp": 4
+      }
+    },
+    "high": {
+      "benchmark_v2": {
+        "recall": 75.3,
+        "fpr": 19.5,
+        "fp": 58
+      },
+      "benchmark_zh": {
+        "recall": 41.8,
+        "fpr": 7.2,
+        "fp": 7
+      },
+      "realworld": {
+        "recall": 100.0,
+        "fpr": 6.0,
+        "fp": 17
+      }
+    }
+  },
+  "attribution": "Trained on data/dataset_v4_3.csv; see data/NOTICE_v4_3.md for sources and licenses (WildChat ODC-BY, CC BY 4.0 datasets, and others)."
+}

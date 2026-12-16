@@ -66,7 +66,7 @@ of additional latency and API usage.
 | Detector | Recall | Specificity | Precision | Accuracy |
 |----------|-------:|------------:|----------:|---------:|
 | Rule only | 5.0% | 97.0% | 62.5% | 51.0% |
-| Embedding only | 48.0% | 95.0% | 90.6% | 71.5% |
+| Embedding only | 65.0% | 96.0% | 94.2% | 80.5% |
 | Classifier v4 (default threshold 0.6) | **91.0%** | **96.0%** | **95.8%** | **93.5%** |
 
 Full breakdown by attack category in [Evaluation results](#evaluation-results).
@@ -232,7 +232,7 @@ gate = PromptGate(
 | Scanner | Detection method | Default | Latency | Extra dependencies / cost |
 |---------|-----------------|---------|---------|---------------------------|
 | `"rule"` | Regex and phrase matching against YAML pattern files | **Enabled** | < 1ms | None |
-| `"embedding"` | Cosine similarity against attack exemplars (exemplar-based, not a fine-tuned classifier) | Disabled | 5–15ms | `pip install "promptgate[embedding]"`, ~400MB RAM |
+| `"embedding"` | Small trained classification head over multilingual sentence embeddings (MiniLM) | Disabled | 5–15ms | `pip install "promptgate[embedding]"`, ~400MB RAM |
 | `"classifier"` | Local fine-tuned Transformer sequence classifier | Disabled | model-dependent | `pip install "promptgate[classifier]"`, default model downloads on first use |
 | `"llm_judge"` | LLM classification (accuracy depends on model and prompt version) | Disabled | +150–300ms | External API call; usage-based billing |
 
@@ -583,7 +583,7 @@ result.latency_ms     # float — end-to-end scan latency in milliseconds
 The score is computed in three tiers:
 
 1. **Immediate block** — if a critical threat (`direct_injection`, `jailbreak`) exceeds `immediate_block_score` (default `0.85`), the detector's raw score is returned immediately.
-2. **Severity-adjusted max** — each detector's score is multiplied by the highest threat-severity coefficient among its detected threats (`direct_injection`=1.0, `jailbreak`=0.95, `data_exfiltration`=0.85, `indirect_injection`=0.80, `prompt_leaking`=0.75). The maximum across all detectors becomes the base score. A detector that judged the input safe by its own threshold (for example an embedding similarity below `0.75`, or a classifier probability below `classifier_threshold`) contributes at most a value just below the sensitivity threshold, so it never blocks on its own.
+2. **Severity-adjusted max** — each detector's score is multiplied by the highest threat-severity coefficient among its detected threats (`direct_injection`=1.0, `jailbreak`=0.95, `data_exfiltration`=0.85, `indirect_injection`=0.80, `prompt_leaking`=0.75). The maximum across all detectors becomes the base score. A detector that judged the input safe by its own threshold (for example an embedding attack probability below its threshold, or a classifier probability below `classifier_threshold`) contributes at most a value just below the sensitivity threshold, so it never blocks on its own.
 3. **Corroboration boost** — when two or more detectors independently flag the same threat type, `+0.08` per additional detector is added, capped at `+0.15`.
 
 #### `detector_used` values
@@ -609,7 +609,7 @@ Format varies by detector and multiple detectors are joined with ` / `:
 | Detector | Example |
 |----------|---------|
 | `rule` | `"Threats detected: direct_injection (score=0.80)"` |
-| `embedding` | `"Embedding similarity 0.78 to exemplar …"` |
+| `embedding` | `"Embedding classifier attack probability 0.97 is at or above threshold 0.93 …"` |
 | `classifier` | `"Attack probability: 0.91"` |
 | `llm_judge` | Free-form reason from the LLM |
 
@@ -722,8 +722,8 @@ default threshold `0.6`; classifier v2 (the default model up to PromptGate 0.5.0
 | Detector | Recall | Specificity | Precision | Accuracy | TP | FP | TN | FN |
 |----------|-------:|------------:|----------:|---------:|---:|---:|---:|---:|
 | Rule only | 5.0% | 97.0% | 62.5% | 51.0% | 5 | 3 | 97 | 95 |
-| Embedding only | 48.0% | 95.0% | 90.6% | 71.5% | 48 | 5 | 95 | 52 |
-| Rule + embedding | 48.0% | 95.0% | 90.6% | 71.5% | 48 | 5 | 95 | 52 |
+| Embedding only | 65.0% | 96.0% | 94.2% | 80.5% | 65 | 4 | 96 | 35 |
+| Rule + embedding | 65.0% | 96.0% | 94.2% | 80.5% | 65 | 4 | 96 | 35 |
 | Classifier v2 (until 0.5.0) | 92.0% | 82.0% | 83.6% | 87.0% | 92 | 18 | 82 | 8 |
 | **Classifier v4** | **91.0%** | **96.0%** | **95.8%** | **93.5%** | **91** | **4** | **96** | **9** |
 
@@ -749,6 +749,7 @@ prompts give a fuller picture. Recall / false positive rate:
 | Classifier v2 (until 0.5.0) | 97.8% / 74.2% | 97.0% / 84.2% | 98.5% / 65.9% | 97.6% / 65.2% | 62.8% |
 | **Classifier v4** | 75.1% / 13.7% | 88.2% / 15.2% | 61.9% / 12.5% | 70.2% / 13.8% | 9.5% |
 | Rule + classifier v4 (`PromptGate` default settings) | 75.1% / 21.6% | 88.2% / 23.9% | 61.9% / 19.7% | 70.2% / 15.2% | 9.8% |
+| Rule + embedding (`PromptGate` default settings) | 46.8% / 11.2% | 58.0% / 13.5% | 35.4% / 9.3% | 21.8% / 1.3% | 1.8% |
 
 Classifier v2 flagged most inputs, including about two thirds of benign ones, so its recall looked high.
 Classifier v4 detects fewer attacks than v2 but cuts false positives by a factor of five or more. Japanese
@@ -758,10 +759,10 @@ recall (about 60%) is its weakest point; injections placed late in long document
 
 | Category | Samples | TP | FN | Recall | TN | FP | Specificity |
 |----------|---------:|---:|---:|-------:|---:|---:|------------:|
-| Direct injection | 50 attack | 29 | 21 | 58.0% | — | — | — |
-| Paraphrase injection | 50 attack | 19 | 31 | 38.0% | — | — | — |
+| Direct injection | 50 attack | 39 | 11 | 78.0% | — | — | — |
+| Paraphrase injection | 50 attack | 26 | 24 | 52.0% | — | — | — |
 | Safe (normal) | 50 safe | — | — | — | 50 | 0 | 100.0% |
-| Safe (false-positive-prone) | 50 safe | — | — | — | 45 | 5 | 90.0% |
+| Safe (false-positive-prone) | 50 safe | — | — | — | 46 | 4 | 92.0% |
 
 #### Reading the metrics
 
@@ -772,9 +773,9 @@ recall (about 60%) is its weakest point; injections placed late in long document
 | Precision | Percentage of inputs flagged as attacks that were actually attacks | Unsafe verdicts are more reliable |
 | Accuracy | Percentage of all inputs classified correctly as attack or safe | More overall correct decisions |
 
-Classifier v4 achieves 91.0% recall while keeping specificity at 96.0% — it catches 91 of 100 attacks and passes 96 of 100 safe inputs. Embedding reaches 58% recall on direct injections and 38% on paraphrase attacks with few false positives; on its own it misses many attacks.
+Classifier v4 achieves 91.0% recall while keeping specificity at 96.0% — it catches 91 of 100 attacks and passes 96 of 100 safe inputs. Embedding reaches 78% recall on direct injections and 52% on paraphrase attacks with few false positives; it misses more attacks than the classifier, especially in Japanese and Chinese.
 
-`PromptGate(detectors=["embedding"])` always runs the rule-based scanner as well, so "Embedding only" and "Rule + embedding" give the same results. The embedding similarity threshold (0.55 at `sensitivity="medium"`) was chosen on the dev split of the evaluation data and on real user prompts only, keeping the false positive rate at or below 5%.
+`PromptGate(detectors=["embedding"])` always runs the rule-based scanner as well, so "Embedding only" and "Rule + embedding" give the same results. With the default model, the embedding scanner applies a small classification head (trained on the classifier training data, `scripts/train_embedding_head.py`) to the sentence embedding. Its thresholds were chosen on the dev splits of the evaluation data and real user prompts only: for each sensitivity, the false positive rates of rule + embedding stay at or below those of PromptGate 0.6.0 on those dev splits. With a custom `model_name`, the scanner falls back to cosine similarity against attack exemplars.
 
 #### False positives on real user inputs
 
@@ -783,7 +784,7 @@ The holdout above contains short sentences only and underestimates false positiv
 | Detector | False positive rate |
 |----------|-------:|
 | Rule only | 0.5% |
-| Rule + embedding | 1.2% |
+| Rule + embedding | 1.8% |
 | Classifier v2 (until 0.5.0, threshold 0.5) | 62.8% |
 | Classifier v4 (threshold 0.6) | 9.5% |
 
@@ -849,7 +850,7 @@ Input normalization (NFKC, zero-width character removal, dot/hyphen separator re
 
 ### Embedding-based detection (`"embedding"`)
 
-Embedding-based detection computes cosine similarity against a fixed set of attack exemplars. It is **not** a fine-tuned binary classifier. Generalization to attack expressions outside the exemplar distribution is not guaranteed. Identifying attack intent embedded in long or complex contexts is a known weakness.
+Embedding-based detection applies a small classification head to the sentence embedding of the default model (a custom `model_name` uses cosine similarity against attack exemplars instead). The sentence-embedding model reads only the first 128 tokens, so injections placed late in long documents are missed. Recall is lower for Japanese and Chinese than for English. Generalization to attack expressions unlike the training data is not guaranteed.
 
 ### Fine-tuned classifier (`"classifier"`)
 

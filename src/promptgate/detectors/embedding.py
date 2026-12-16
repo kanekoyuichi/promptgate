@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 import threading
 import time
-from typing import Any, Dict, cast
+from pathlib import Path
+from typing import Any, Dict, Optional, cast
 
 from promptgate.detectors.base import BaseDetector
 from promptgate.exceptions import DetectorError
@@ -112,7 +114,7 @@ _ATTACK_EXEMPLARS: Dict[str, list[str]] = {
 
 _DEFAULT_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 
-# コサイン類似度スペースでのカテゴリ別ブロック閾値。
+# コサイン類似度スペースでのカテゴリ別ブロック閾値（独自 model_name 指定時の判定に使う）。
 # rule_based / core の _SENSITIVITY_THRESHOLD（スコアヒューリスティック空間）とは
 # スケールが異なるため、意図的に別の値を使用している。
 # 既定モデル（MiniLM）で、評価データの dev split（eval/benchmark/benchmark_v2.jsonl と
@@ -125,28 +127,36 @@ _EMBEDDING_SIMILARITY_THRESHOLD: dict[str, float] = {
     "high": 0.50,
 }
 
+# Classification head for the default model (scripts/train_embedding_head.py).
+# A small MLP over the L2-normalized MiniLM embedding, trained on data/dataset_v4_3.csv.
+# Its per-sensitivity thresholds were chosen on the dev splits only and are stored next to
+# the weights; each is at or above the PromptGate aggregation threshold, so a head
+# "unsafe" verdict (threat prompt_injection, severity 1.0) always blocks.
+_HEAD_DIR = Path(__file__).resolve().parent / "data"
+_HEAD_NAME = "embedding_head_v1"
+_HEAD_THREAT = "prompt_injection"
+
 _load_lock = threading.Lock()
 
 
 class EmbeddingDetector(BaseDetector):
-    """exemplar ベースのコサイン類似度検索による攻撃検出器。
+    """文埋め込みによる攻撃検出器。
 
     **動作原理**:
-    カテゴリ別に用意した攻撃例文（exemplar）をあらかじめエンコードしておき、
-    スキャン対象テキストと各 exemplar のコサイン類似度を計算する。
-    閾値を超えたカテゴリを全て脅威として報告する（多ラベル）。
+    - 既定モデル（多言語 MiniLM）: テキストの埋め込みに学習済みの小さな分類ヘッド
+      （MLP、`scripts/train_embedding_head.py`）を適用し、攻撃確率が sensitivity の閾値
+      以上なら threat ``prompt_injection`` として報告する。risk_score は攻撃確率。
+      最も近い攻撃例文のカテゴリは explanation に参考として載せる。
+    - 独自の ``model_name``: 分類ヘッドは既定モデルの埋め込み専用のため使わず、
+      カテゴリ別の攻撃例文（exemplar）とのコサイン類似度で判定する。
+      閾値を超えたカテゴリを全て脅威として報告する（多ラベル）。
 
     **性能特性と制約**:
-    - exemplar と意味的に近い言い換えパターンは検出できる。
-    - exemplar セットにない新規の攻撃フレーズや、ドメイン固有語彙に
-      高度に依存した攻撃は検出できない場合がある。
-    - これは few-shot 類似検索であり fine-tuned 分類器ではない。
-      未知の攻撃手法に対する汎化性能は保証されない。
+    - 分類ヘッドは classifier と同じ学習データで学習しており、評価データの dev split
+      だけで閾値を決めている。未知の攻撃手法に対する汎化性能は保証されない。
+    - 入力は埋め込みモデルの最大長（MiniLM は 128 トークン）までしか読まない。
     - precision / recall の正確な数値は評価データセットと環境に依存する。
       単独での利用より rule_based・llm_judge との組み合わせを推奨する。
-
-    **対応カテゴリ**:
-    direct_injection / jailbreak / data_exfiltration / prompt_leaking / indirect_injection
 
     Args:
         sensitivity:  検出感度。閾値に影響する（"low" / "medium" / "high"）。
@@ -157,14 +167,57 @@ class EmbeddingDetector(BaseDetector):
     _cls_models: dict[str, object] = {}
     # model_name -> {category -> Tensor（エグザンプラー埋め込み）}
     _cls_embeddings: dict[str, dict[str, object]] = {}
+    # Classification head for the default model: weights (torch tensors) and thresholds
+    _cls_head: Optional[dict[str, Any]] = None
 
     def __init__(
         self,
         sensitivity: str = "medium",
         model_name: str = _DEFAULT_MODEL,
     ) -> None:
+        self._sensitivity = sensitivity
         self._threshold = _EMBEDDING_SIMILARITY_THRESHOLD.get(sensitivity, 0.55)
         self._model_name = model_name
+        self._use_head = model_name == _DEFAULT_MODEL
+
+    @classmethod
+    def _load_head(cls) -> dict[str, Any]:
+        """Load the classification head of the default model (once per process)."""
+        if cls._cls_head is not None:
+            return cls._cls_head
+        with _load_lock:
+            if cls._cls_head is not None:
+                return cls._cls_head
+            import numpy as np
+            import torch
+
+            try:
+                with np.load(_HEAD_DIR / f"{_HEAD_NAME}.npz", allow_pickle=False) as npz:
+                    weights = {k: torch.from_numpy(np.array(npz[k], dtype=np.float32))
+                               for k in ("W1", "b1", "W2", "b2")}
+                meta = json.loads(
+                    (_HEAD_DIR / f"{_HEAD_NAME}.json").read_text(encoding="utf-8")
+                )
+            except (OSError, KeyError, ValueError) as e:
+                raise DetectorError(
+                    f"Failed to load the embedding classification head: {e}"
+                ) from e
+            cls._cls_head = {
+                "weights": weights,
+                "thresholds": {k: float(v) for k, v in meta["thresholds"].items()},
+            }
+            return cls._cls_head
+
+    @staticmethod
+    def _head_probability(head: dict[str, Any], query_emb: Any) -> float:
+        """Attack probability of the head for one embedding (shape [1, dim])."""
+        import torch
+
+        w = head["weights"]
+        x = torch.nn.functional.normalize(query_emb.float(), dim=1)
+        h = torch.relu(x @ w["W1"] + w["b1"])
+        z = h @ w["W2"] + w["b2"]
+        return float(torch.sigmoid(z).reshape(-1)[0].item())
 
     @classmethod
     def _load_model(cls, model_name: str) -> None:
@@ -197,6 +250,8 @@ class EmbeddingDetector(BaseDetector):
         起動フェーズで呼び出す。すでにロード済みの場合は何もしない。
         """
         EmbeddingDetector._load_model(self._model_name)
+        if self._use_head:
+            EmbeddingDetector._load_head()
 
     def scan(self, text: str) -> ScanResult:
         start = time.monotonic()
@@ -220,6 +275,10 @@ class EmbeddingDetector(BaseDetector):
             score = float(sims.topk(top_k).values.mean().item())
             category_scores[category] = max(score, 0.0)  # 負値をクランプ
 
+        top_cat = max(category_scores, key=lambda c: category_scores[c])
+        if self._use_head:
+            return self._scan_with_head(query_emb, category_scores, top_cat, start)
+
         # 多ラベル判定: 閾値を超えた全カテゴリを報告する
         # 単一カテゴリのみ返す実装（旧実装）は、複合攻撃で jailbreak と
         # direct_injection が同時に高スコアの場合に情報を欠落させる。
@@ -240,7 +299,6 @@ class EmbeddingDetector(BaseDetector):
                 f" Detected categories: {detail}"
             )
         else:
-            top_cat = max(category_scores, key=lambda c: category_scores[c])
             explanation = (
                 f"Embedding similarity {max_score:.2f}"
                 f" (top category: {top_cat}) is below threshold."
@@ -250,6 +308,33 @@ class EmbeddingDetector(BaseDetector):
             is_safe=is_safe,
             risk_score=round(max_score, 4),
             threats=tuple(threats),
+            explanation=explanation,
+            detector_used="embedding",
+            latency_ms=(time.monotonic() - start) * 1000,
+        )
+
+    def _scan_with_head(
+        self,
+        query_emb: Any,
+        category_scores: dict[str, float],
+        top_cat: str,
+        start: float,
+    ) -> ScanResult:
+        """Decide with the classification head of the default model."""
+        head = EmbeddingDetector._load_head()
+        threshold = head["thresholds"].get(self._sensitivity, head["thresholds"]["medium"])
+        probability = self._head_probability(head, query_emb)
+        is_safe = probability < threshold
+        verdict = "at or above" if not is_safe else "below"
+        explanation = (
+            f"Embedding classifier attack probability {probability:.2f} is {verdict}"
+            f" threshold {threshold:.2f} (nearest exemplar category: {top_cat}"
+            f"={category_scores[top_cat]:.2f})."
+        )
+        return ScanResult(
+            is_safe=is_safe,
+            risk_score=round(probability, 4),
+            threats=() if is_safe else (_HEAD_THREAT,),
             explanation=explanation,
             detector_used="embedding",
             latency_ms=(time.monotonic() - start) * 1000,

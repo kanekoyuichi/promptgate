@@ -35,7 +35,7 @@ all = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-promptgate = ["patterns/*.yaml"]
+promptgate = ["patterns/*.yaml", "detectors/data/*"]
 
 [tool.mypy]
 python_version = "3.8"
