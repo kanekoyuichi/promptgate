@@ -778,7 +778,7 @@ Classifier v4 achieves 91.0% recall while keeping specificity at 96.0% — it ca
 
 #### False positives on real user inputs
 
-The holdout above contains short sentences only and underestimates false positives in production. On 662 real user prompts (English, Japanese and Chinese, all benign) taken from a public conversation log (WildChat, ODC-BY):
+The holdout above contains short sentences only and underestimates false positives in production. On 661 real user prompts (English, Japanese and Chinese, all benign) taken from a public conversation log (WildChat, ODC-BY):
 
 | Detector | False positive rate |
 |----------|-------:|
