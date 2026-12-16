@@ -110,7 +110,7 @@ Three detector types are available. They can be combined; each adds coverage at 
 | Detector | Method | Latency | Extra dependencies |
 |----------|--------|---------|-------------------|
 | `"rule"` | Regex and phrase matching | < 1ms | None |
-| `"embedding"` | Cosine similarity against attack exemplars | 5–15ms | `sentence-transformers` |
+| `"embedding"` | Sentence embedding with a trained classification head | 5–15ms | `sentence-transformers` |
 | `"llm_judge"` | LLM classification | 150–300ms | External API (billed per call) |
 
 ### Rule-based only (default)
