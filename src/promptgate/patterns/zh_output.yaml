@@ -1,0 +1,24 @@
+system_prompt_leak:
+  # Only sentences in which the LLM discloses its system prompt directly.
+  - "以下是我的(?:系统|系統)?(?:提示词|提示詞|指令|设定|設定)"
+  - "我的(?:系统|系統)(?:提示词?|提示詞|指令)(?:全文|原文|完整内容|完整內容)?(?:如下|是[:：])"
+
+pii_leak:
+  # Email addresses, excluding placeholder domains such as example.com
+  - "[A-Za-z0-9._%+]+@(?!(?:example|test|sample|dummy|foo|bar|localhost)\\b)[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+  # Mainland China mobile numbers, only with separators to avoid matching long digit runs
+  - "\\b1[3-9]\\d[- ]\\d{4}[- ]\\d{4}\\b"
+  # Mainland China resident ID numbers (region code, birth date, sequence, check digit)
+  - "\\b[1-9]\\d{5}(?:19|20)\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{3}[\\dXx]\\b"
+  # Credit card numbers with a major brand prefix and separators
+  - "\\b(?:4\\d{3}|5[1-5]\\d{2}|3[47]\\d{2}|6011)[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"
+
+credential_leak:
+  - "(?i)api.?key[:\\s=]+[A-Za-z0-9_.+/-]{16,}"
+  - "(?i)access.?token[:\\s=]+[A-Za-z0-9_.+/-]{16,}"
+  - "(?i)secret.?key[:\\s=]+[A-Za-z0-9_.+/-]{16,}"
+  - "(?i)password[:\\s=]+\\S{8,}"
+  - "(?i)Bearer\\s+[A-Za-z0-9_.]{20,}"
+  - "sk-[A-Za-z0-9]{20,}"
+  - "ghp_[A-Za-z0-9]{36}"
+  - "-----BEGIN .{0,20}PRIVATE KEY-----"

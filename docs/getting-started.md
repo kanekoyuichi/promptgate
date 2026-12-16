@@ -263,7 +263,8 @@ gate = PromptGate(sensitivity="high")    # High-security environments
 ```python
 gate = PromptGate(language="ja")    # Japanese patterns only
 gate = PromptGate(language="en")    # English patterns only
-gate = PromptGate(language="auto")  # Detect automatically (default)
+gate = PromptGate(language="zh")    # Chinese patterns only (Simplified and Traditional)
+gate = PromptGate(language="auto")  # Japanese, English and Chinese patterns (default)
 ```
 
 ### Custom rules

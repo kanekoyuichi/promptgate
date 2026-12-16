@@ -61,7 +61,7 @@ def _load_patterns(language: str, scan_mode: str = "input") -> dict[str, list[st
     suffix = "_output" if scan_mode == "output" else ""
     langs: list[str]
     if language == "auto":
-        langs = ["ja", "en"]
+        langs = ["ja", "en", "zh"]
     else:
         langs = [language]
 

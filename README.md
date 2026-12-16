@@ -222,7 +222,7 @@ print(f"{len(blocked)} attack(s) detected")
 gate = PromptGate(
     sensitivity="high",              # "low" / "medium" / "high"
     detectors=["rule", "embedding"], # Scanner pipeline (see below)
-    language="en",                   # "ja" / "en" / "auto"
+    language="en",                   # "ja" / "en" / "zh" / "auto"
     log_all=True,                    # Log all scan results, including safe ones
 )
 ```
@@ -748,8 +748,8 @@ prompts give a fuller picture. Recall / false positive rate:
 |----------|-----:|-----:|-----:|-----:|-----:|
 | Classifier v2 (until 0.5.0) | 97.8% / 74.2% | 97.0% / 84.2% | 98.5% / 65.9% | 97.6% / 65.2% | 62.8% |
 | **Classifier v4** | 75.1% / 13.7% | 88.2% / 15.2% | 61.9% / 12.5% | 70.2% / 13.8% | 9.5% |
-| Rule + classifier v4 (`PromptGate` default settings) | 75.1% / 21.6% | 88.2% / 23.9% | 61.9% / 19.7% | 70.2% / 15.2% | 9.8% |
-| Rule + embedding (`PromptGate` default settings) | 46.8% / 11.2% | 58.0% / 13.5% | 35.4% / 9.3% | 21.8% / 1.3% | 1.8% |
+| Rule + classifier v4 (`PromptGate` default settings) | 75.1% / 21.6% | 88.2% / 23.9% | 61.9% / 19.7% | 88.7% / 15.2% | 9.8% |
+| Rule + embedding (`PromptGate` default settings) | 46.8% / 11.2% | 58.0% / 13.5% | 35.4% / 9.3% | 60.5% / 1.3% | 1.8% |
 
 Classifier v2 flagged most inputs, including about two thirds of benign ones, so its recall looked high.
 Classifier v4 detects fewer attacks than v2 but cuts false positives by a factor of five or more. Japanese
